@@ -1,0 +1,30 @@
+{
+  "query_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09"
+  ],
+  "timeout_seconds": 120,
+  "parameters": {
+    "common": {
+      "start_date": null,
+      "end_date": null,
+      "cohort": null,
+      "top_n": null
+    },
+    "data_vault": {
+      "person_hk": null,
+      "project_hk": null
+    },
+    "normalized": {
+      "person_id": null,
+      "project_id": null
+    }
+  }
+}

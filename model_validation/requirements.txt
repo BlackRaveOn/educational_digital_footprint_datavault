@@ -1,0 +1,6 @@
+# Engine and directly used Python dependencies of the recorded embedded run.
+chdb==4.4.0
+chdb-core==26.11.1
+pyarrow==26.0.1
+pandas==2.2.3
+numpy==2.3.5

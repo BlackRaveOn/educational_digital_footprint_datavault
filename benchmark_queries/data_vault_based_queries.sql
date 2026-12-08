@@ -308,44 +308,52 @@ WITH
     )
 SELECT
     person_hk,
-    sum(gitlab_commits) AS gitlab_commits,
-    sum(zulip_activity) AS zulip_activity,
-    sum(wekan_activity) AS wekan_activity,
-    sum(gitlab_commits + zulip_activity + wekan_activity) AS total_activity
+    total_gitlab_commits AS gitlab_commits,
+    total_zulip_activity AS zulip_activity,
+    total_wekan_activity AS wekan_activity,
+    total_gitlab_commits + total_zulip_activity + total_wekan_activity AS total_activity
 FROM
 (
     SELECT
         person_hk,
-        commits_count AS gitlab_commits,
-        toUInt64(0) AS zulip_activity,
-        toUInt64(0) AS wekan_activity
-    FROM datamart.gitlab_daily_summary
-    WHERE person_hk IN (SELECT person_hk FROM cohort_persons)
-      AND date BETWEEN p_start_date AND p_end_date
+        sum(gitlab_commits) AS total_gitlab_commits,
+        sum(zulip_activity) AS total_zulip_activity,
+        sum(wekan_activity) AS total_wekan_activity
+    FROM
+    (
+        SELECT
+            person_hk,
+            commits_count AS gitlab_commits,
+            toUInt64(0) AS zulip_activity,
+            toUInt64(0) AS wekan_activity
+        FROM datamart.gitlab_daily_summary
+        WHERE person_hk IN (SELECT person_hk FROM cohort_persons)
+          AND date BETWEEN p_start_date AND p_end_date
 
-    UNION ALL
+        UNION ALL
 
-    SELECT
-        person_hk,
-        toUInt64(0) AS gitlab_commits,
-        total_activity AS zulip_activity,
-        toUInt64(0) AS wekan_activity
-    FROM datamart.zulip_daily_summary
-    WHERE person_hk IN (SELECT person_hk FROM cohort_persons)
-      AND date BETWEEN p_start_date AND p_end_date
+        SELECT
+            person_hk,
+            toUInt64(0) AS gitlab_commits,
+            total_activity AS zulip_activity,
+            toUInt64(0) AS wekan_activity
+        FROM datamart.zulip_daily_summary
+        WHERE person_hk IN (SELECT person_hk FROM cohort_persons)
+          AND date BETWEEN p_start_date AND p_end_date
 
-    UNION ALL
+        UNION ALL
 
-    SELECT
-        assignee_hk AS person_hk,
-        toUInt64(0) AS gitlab_commits,
-        toUInt64(0) AS zulip_activity,
-        created_count + completed_count + status_change_count AS wekan_activity
-    FROM datamart.wekan_daily_summary
-    WHERE assignee_hk IN (SELECT person_hk FROM cohort_persons)
-      AND date BETWEEN p_start_date AND p_end_date
+        SELECT
+            assignee_hk AS person_hk,
+            toUInt64(0) AS gitlab_commits,
+            toUInt64(0) AS zulip_activity,
+            created_count + completed_count + status_change_count AS wekan_activity
+        FROM datamart.wekan_daily_summary
+        WHERE assignee_hk IN (SELECT person_hk FROM cohort_persons)
+          AND date BETWEEN p_start_date AND p_end_date
+    )
+    GROUP BY person_hk
 )
-GROUP BY person_hk
 ORDER BY total_activity DESC, person_hk;
 
 
@@ -428,7 +436,7 @@ FROM daily_topic_person AS a
 INNER JOIN daily_topic_person AS b
     ON a.date = b.date
    AND a.stream_topic_hk = b.stream_topic_hk
-   AND a.person_hk < b.person_hk
+WHERE a.person_hk < b.person_hk
 GROUP BY
     source_person_hk,
     target_person_hk

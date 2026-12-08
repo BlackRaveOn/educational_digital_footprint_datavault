@@ -74,7 +74,8 @@ CREATE TABLE IF NOT EXISTS normalized_model.project_memberships
     updated_at DateTime DEFAULT now()
 )
 ENGINE = ReplacingMergeTree(updated_at)
-ORDER BY (person_id, project_id, project_role, changed_at, project_membership_id);
+ORDER BY (person_id, project_id, project_role, changed_at, project_membership_id)
+SETTINGS allow_nullable_key = 1;
 
 -- ============================================================
 -- GitLab
@@ -144,7 +145,8 @@ CREATE TABLE IF NOT EXISTS normalized_model.zulip_messages
 )
 ENGINE = MergeTree
 PARTITION BY toYYYYMM(message_ts)
-ORDER BY (message_ts, stream_topic_id, person_id, message_id);
+ORDER BY (message_ts, stream_topic_id, person_id, message_id)
+SETTINGS allow_nullable_key = 1;
 
 -- ============================================================
 -- Wekan

@@ -321,47 +321,55 @@ WITH
     )
 SELECT
     person_id,
-    sum(gitlab_commits) AS gitlab_commits,
-    sum(zulip_activity) AS zulip_activity,
-    sum(wekan_activity) AS wekan_activity,
-    sum(gitlab_commits + zulip_activity + wekan_activity) AS total_activity
+    total_gitlab_commits AS gitlab_commits,
+    total_zulip_activity AS zulip_activity,
+    total_wekan_activity AS wekan_activity,
+    total_gitlab_commits + total_zulip_activity + total_wekan_activity AS total_activity
 FROM
 (
     SELECT
-        assumeNotNull(person_id) AS person_id,
-        count() AS gitlab_commits,
-        toUInt64(0) AS zulip_activity,
-        toUInt64(0) AS wekan_activity
-    FROM normalized_model.gitlab_commits
-    WHERE person_id IN (SELECT person_id FROM cohort_persons)
-      AND toDate(committed_at) BETWEEN p_start_date AND p_end_date
-    GROUP BY person_id
+        person_id,
+        sum(gitlab_commits) AS total_gitlab_commits,
+        sum(zulip_activity) AS total_zulip_activity,
+        sum(wekan_activity) AS total_wekan_activity
+    FROM
+    (
+        SELECT
+            assumeNotNull(person_id) AS person_id,
+            count() AS gitlab_commits,
+            toUInt64(0) AS zulip_activity,
+            toUInt64(0) AS wekan_activity
+        FROM normalized_model.gitlab_commits
+        WHERE person_id IN (SELECT person_id FROM cohort_persons)
+          AND toDate(committed_at) BETWEEN p_start_date AND p_end_date
+        GROUP BY person_id
 
-    UNION ALL
+        UNION ALL
 
-    SELECT
-        assumeNotNull(person_id) AS person_id,
-        toUInt64(0) AS gitlab_commits,
-        count() AS zulip_activity,
-        toUInt64(0) AS wekan_activity
-    FROM normalized_model.zulip_messages
-    WHERE person_id IN (SELECT person_id FROM cohort_persons)
-      AND toDate(message_ts) BETWEEN p_start_date AND p_end_date
-    GROUP BY person_id
+        SELECT
+            assumeNotNull(person_id) AS person_id,
+            toUInt64(0) AS gitlab_commits,
+            count() AS zulip_activity,
+            toUInt64(0) AS wekan_activity
+        FROM normalized_model.zulip_messages
+        WHERE person_id IN (SELECT person_id FROM cohort_persons)
+          AND toDate(message_ts) BETWEEN p_start_date AND p_end_date
+        GROUP BY person_id
 
-    UNION ALL
+        UNION ALL
 
-    SELECT
-        assumeNotNull(assignee_person_id) AS person_id,
-        toUInt64(0) AS gitlab_commits,
-        toUInt64(0) AS zulip_activity,
-        count() AS wekan_activity
-    FROM normalized_model.wekan_card_events
-    WHERE assignee_person_id IN (SELECT person_id FROM cohort_persons)
-      AND toDate(event_ts) BETWEEN p_start_date AND p_end_date
+        SELECT
+            assumeNotNull(assignee_person_id) AS person_id,
+            toUInt64(0) AS gitlab_commits,
+            toUInt64(0) AS zulip_activity,
+            count() AS wekan_activity
+        FROM normalized_model.wekan_card_events
+        WHERE assignee_person_id IN (SELECT person_id FROM cohort_persons)
+          AND toDate(event_ts) BETWEEN p_start_date AND p_end_date
+        GROUP BY person_id
+    )
     GROUP BY person_id
 )
-GROUP BY person_id
 ORDER BY total_activity DESC, person_id;
 
 
@@ -447,7 +455,7 @@ FROM daily_topic_person AS a
 INNER JOIN daily_topic_person AS b
     ON a.date = b.date
    AND a.stream_topic_id = b.stream_topic_id
-   AND a.person_id < b.person_id
+WHERE a.person_id < b.person_id
 GROUP BY
     source_person_id,
     target_person_id

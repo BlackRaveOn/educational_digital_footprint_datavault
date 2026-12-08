@@ -1,0 +1,6027 @@
+{
+  "provenance": {
+    "kind": "new_hand_designed_model_fixtures",
+    "uses_original_educational_data": false,
+    "restores_missing_history": false,
+    "performance_experiment": false
+  },
+  "time_convention": "Integer UTC seconds, half-open intervals; null endpoints mean unbounded intervals.",
+  "counting_unit": "Named requirement/property group; rejection variants and snapshots are not counted as independent groups.",
+  "cases": [
+    {
+      "id": "M01",
+      "description": "Source namespaces distinguish equal local identifiers.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "account:zulip",
+            "kind": "account",
+            "source": "zulip",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "zulip"
+          },
+          {
+            "id": "object:zulip",
+            "kind": "stream_topic",
+            "source": "zulip",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "zulip"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:git",
+            "source": "gitlab",
+            "business_key": "1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:1"
+          },
+          {
+            "id": "event:zulip",
+            "source": "zulip",
+            "business_key": "1",
+            "account_id": "account:zulip",
+            "object_id": "object:zulip",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "zulip",
+            "evidence": "zulip:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          },
+          {
+            "episode_id": "account:zulip:A",
+            "account_id": "account:zulip",
+            "person_id": "person:B",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:zulip:A:60"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          },
+          {
+            "episode_id": "project:zulip:Q",
+            "object_id": "object:zulip",
+            "project_id": "project:Q",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:zulip:Q:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 100,
+          "expected": {
+            "event:git": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {},
+              "source": "gitlab",
+              "business_key": "1",
+              "observed": {
+                "account_id": "account:git",
+                "object_id": "object:git"
+              }
+            },
+            "event:zulip": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:Q"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {},
+              "source": "zulip",
+              "business_key": "1",
+              "observed": {
+                "account_id": "account:zulip",
+                "object_id": "object:zulip"
+              }
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M02",
+      "description": "Two platform accounts retain one participant identity.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "account:second",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "18",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          },
+          {
+            "id": "event:second",
+            "source": "gitlab",
+            "business_key": "event:second",
+            "account_id": "account:second",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:second"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          },
+          {
+            "episode_id": "account:second:A",
+            "account_id": "account:second",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:second:A:60"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 100,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:second": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M03",
+      "description": "A -> B -> A; a revision of the early episode preserves the later episode.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:early",
+            "source": "gitlab",
+            "business_key": "event:early",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:early"
+          },
+          {
+            "id": "event:middle",
+            "source": "gitlab",
+            "business_key": "event:middle",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 15,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:middle"
+          },
+          {
+            "id": "event:late",
+            "source": "gitlab",
+            "business_key": "event:late",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 25,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:late"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "episode:A1",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": 0,
+            "valid_to": 10,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:A1:60"
+          },
+          {
+            "episode_id": "episode:B",
+            "account_id": "account:git",
+            "person_id": "person:B",
+            "valid_from": 10,
+            "valid_to": 20,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:B:60"
+          },
+          {
+            "episode_id": "episode:A2",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": 20,
+            "valid_to": 30,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:A2:60"
+          },
+          {
+            "episode_id": "episode:A1",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": 7,
+            "valid_to": 10,
+            "loaded_at": 100,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:A1:100"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 80,
+          "expected": {
+            "event:early": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:middle": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:late": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        },
+        {
+          "cutoff": 120,
+          "expected": {
+            "event:early": {
+              "actor": [],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:middle": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:late": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M04",
+      "description": "Retraction removes the selected episode; a later revision restores it.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          },
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 100,
+            "retracted": true,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:100"
+          },
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 140,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:140"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 80,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        },
+        {
+          "cutoff": 120,
+          "expected": {
+            "event:1": {
+              "actor": [],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        },
+        {
+          "cutoff": 160,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M05",
+      "description": "Half-open and unbounded intervals; overlapping episodes of one person do not duplicate a candidate.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:negative",
+            "source": "gitlab",
+            "business_key": "event:negative",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": -1,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:negative"
+          },
+          {
+            "id": "event:zero",
+            "source": "gitlab",
+            "business_key": "event:zero",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 0,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:zero"
+          },
+          {
+            "id": "event:nine",
+            "source": "gitlab",
+            "business_key": "event:nine",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 9,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:nine"
+          },
+          {
+            "id": "event:ten",
+            "source": "gitlab",
+            "business_key": "event:ten",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 10,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:ten"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "episode:negative",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": 0,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:negative:60"
+          },
+          {
+            "episode_id": "episode:middle",
+            "account_id": "account:git",
+            "person_id": "person:B",
+            "valid_from": 0,
+            "valid_to": 10,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:middle:60"
+          },
+          {
+            "episode_id": "episode:overlap",
+            "account_id": "account:git",
+            "person_id": "person:B",
+            "valid_from": 0,
+            "valid_to": 9,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:overlap:60"
+          },
+          {
+            "episode_id": "episode:open",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": 10,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:open:60"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 80,
+          "expected": {
+            "event:negative": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:zero": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:nine": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:ten": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M06",
+      "description": "Unknown and ambiguous mappings remain explicit; an absent observed object has unknown object context, and source claims cannot resolve ambiguity.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:unknown",
+            "source": "gitlab",
+            "business_key": "event:unknown",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": -1,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:unknown"
+          },
+          {
+            "id": "event:ambiguous",
+            "source": "gitlab",
+            "business_key": "event:ambiguous",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:ambiguous"
+          },
+          {
+            "id": "event:unique",
+            "source": "gitlab",
+            "business_key": "event:unique",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 15,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:unique"
+          },
+          {
+            "id": "event:no_object",
+            "source": "gitlab",
+            "business_key": "event:no_object",
+            "account_id": "account:git",
+            "object_id": null,
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:no_object"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "episode:A",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": 0,
+            "valid_to": 20,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:A:60"
+          },
+          {
+            "episode_id": "episode:B",
+            "account_id": "account:git",
+            "person_id": "person:B",
+            "valid_from": 0,
+            "valid_to": 10,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:episode:B:60"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [
+          {
+            "claim_id": "source:present",
+            "event_id": "event:ambiguous",
+            "target_id": "person:A",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:source:present:80"
+          },
+          {
+            "claim_id": "source:absent",
+            "event_id": "event:ambiguous",
+            "target_id": "person:C",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:source:absent:80"
+          }
+        ],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 100,
+          "expected": {
+            "event:unknown": {
+              "actor": [],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:ambiguous": {
+              "actor": [
+                "person:A",
+                "person:B"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {
+                "source:present": {
+                  "diagnostic": "ambiguous",
+                  "basis_candidates": [
+                    "person:A",
+                    "person:B"
+                  ],
+                  "assessment_cutoff": 100
+                },
+                "source:absent": {
+                  "diagnostic": "not_in_context",
+                  "basis_candidates": [
+                    "person:A",
+                    "person:B"
+                  ],
+                  "assessment_cutoff": 100
+                }
+              },
+              "project_claims": {}
+            },
+            "event:unique": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:no_object": {
+              "actor": [
+                "person:A",
+                "person:B"
+              ],
+              "object_project": [],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {},
+              "observed": {
+                "account_id": "account:git",
+                "object_id": null
+              }
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M07",
+      "description": "A late correction changes the educational context of an unchanged service-object event.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:early",
+            "source": "gitlab",
+            "business_key": "event:early",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:early"
+          },
+          {
+            "id": "event:changed",
+            "source": "gitlab",
+            "business_key": "event:changed",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 9,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:changed"
+          },
+          {
+            "id": "event:later",
+            "source": "gitlab",
+            "business_key": "event:later",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 15,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:later"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "object:P",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": 0,
+            "valid_to": 10,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:object:P:60"
+          },
+          {
+            "episode_id": "object:Q",
+            "object_id": "object:git",
+            "project_id": "project:Q",
+            "valid_from": 10,
+            "valid_to": 20,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:object:Q:60"
+          },
+          {
+            "episode_id": "object:P",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": 0,
+            "valid_to": 8,
+            "loaded_at": 100,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:object:P:100"
+          },
+          {
+            "episode_id": "object:Q",
+            "object_id": "object:git",
+            "project_id": "project:Q",
+            "valid_from": 8,
+            "valid_to": 20,
+            "loaded_at": 100,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:object:Q:100"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 80,
+          "expected": {
+            "event:early": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:changed": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:later": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:Q"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        },
+        {
+          "cutoff": 120,
+          "expected": {
+            "event:early": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:changed": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:Q"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            },
+            "event:later": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:Q"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M08",
+      "description": "Registered membership in two projects does not duplicate or determine the event project.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [
+          {
+            "membership_id": "member:P",
+            "person_id": "person:A",
+            "project_id": "project:P",
+            "loaded_at": 40,
+            "record_source": "institutional"
+          },
+          {
+            "membership_id": "member:Q",
+            "person_id": "person:A",
+            "project_id": "project:Q",
+            "loaded_at": 40,
+            "record_source": "institutional"
+          }
+        ],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 100,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": [
+        "without_memberships_same_interpretation"
+      ]
+    },
+    {
+      "id": "M09",
+      "description": "Declared educational context and object-derived context remain distinct meanings.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": [
+          {
+            "claim_id": "declared:Q",
+            "event_id": "event:1",
+            "target_id": "project:Q",
+            "kind": "source",
+            "meaning": "declared_project",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:declared:Q:80"
+          },
+          {
+            "claim_id": "object:assertion:P",
+            "event_id": "event:1",
+            "target_id": "project:P",
+            "kind": "source",
+            "meaning": "object_project",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:object:assertion:P:80"
+          },
+          {
+            "claim_id": "legacy:P",
+            "event_id": "event:1",
+            "target_id": "project:P",
+            "kind": "legacy",
+            "meaning": "declared_project",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:legacy:P:80"
+          }
+        ]
+      },
+      "snapshots": [
+        {
+          "cutoff": 100,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [
+                "project:Q"
+              ],
+              "actor_claims": {},
+              "project_claims": {
+                "declared:Q": {
+                  "diagnostic": "separate_meaning",
+                  "basis_candidates": null,
+                  "assessment_cutoff": null
+                },
+                "object:assertion:P": {
+                  "diagnostic": "agrees",
+                  "basis_candidates": [
+                    "project:P"
+                  ],
+                  "assessment_cutoff": 100
+                },
+                "legacy:P": {
+                  "diagnostic": "unqualified",
+                  "basis_candidates": null,
+                  "assessment_cutoff": null
+                }
+              }
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M10",
+      "description": "Assertions retain their evidence; derived assertions are assessed at their recorded cutoff and cannot support themselves.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          },
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 100,
+            "retracted": true,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:100"
+          },
+          {
+            "episode_id": "account:replacement",
+            "account_id": "account:git",
+            "person_id": "person:B",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 100,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:replacement:100"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [
+          {
+            "claim_id": "source:A",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:source:A:80"
+          },
+          {
+            "claim_id": "derived:A",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "derived",
+            "meaning": "actor",
+            "knowledge_cutoff": 70,
+            "rule_version": "account_history_v1",
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:derived:A:80"
+          },
+          {
+            "claim_id": "derived:unsupported",
+            "event_id": "event:1",
+            "target_id": "person:B",
+            "kind": "derived",
+            "meaning": "actor",
+            "knowledge_cutoff": 70,
+            "rule_version": "account_history_v1",
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:derived:unsupported:80"
+          },
+          {
+            "claim_id": "legacy:A",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "legacy",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:legacy:A:80"
+          },
+          {
+            "claim_id": "claim:withdrawn",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:claim:withdrawn:80"
+          },
+          {
+            "claim_id": "claim:withdrawn",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 110,
+            "retracted": true,
+            "record_source": "institutional",
+            "evidence": "claim:claim:withdrawn:110"
+          }
+        ],
+        "project_claims": [
+          {
+            "claim_id": "derived:project",
+            "event_id": "event:1",
+            "target_id": "project:P",
+            "kind": "derived",
+            "meaning": "object_project",
+            "knowledge_cutoff": 70,
+            "rule_version": "object_history_v1",
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:derived:project:80"
+          }
+        ]
+      },
+      "snapshots": [
+        {
+          "cutoff": 90,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {
+                "source:A": {
+                  "diagnostic": "agrees",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 90
+                },
+                "derived:A": {
+                  "diagnostic": "supported",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 70
+                },
+                "derived:unsupported": {
+                  "diagnostic": "unsupported",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 70
+                },
+                "legacy:A": {
+                  "diagnostic": "unqualified",
+                  "basis_candidates": null,
+                  "assessment_cutoff": null
+                },
+                "claim:withdrawn": {
+                  "diagnostic": "agrees",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 90
+                }
+              },
+              "project_claims": {
+                "derived:project": {
+                  "diagnostic": "supported",
+                  "basis_candidates": [
+                    "project:P"
+                  ],
+                  "assessment_cutoff": 70
+                }
+              },
+              "evidence": "gitlab:event:event:1"
+            }
+          }
+        },
+        {
+          "cutoff": 120,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {
+                "source:A": {
+                  "diagnostic": "disagrees",
+                  "basis_candidates": [
+                    "person:B"
+                  ],
+                  "assessment_cutoff": 120
+                },
+                "derived:A": {
+                  "diagnostic": "supported",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 70
+                },
+                "derived:unsupported": {
+                  "diagnostic": "unsupported",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 70
+                },
+                "legacy:A": {
+                  "diagnostic": "unqualified",
+                  "basis_candidates": null,
+                  "assessment_cutoff": null
+                }
+              },
+              "project_claims": {
+                "derived:project": {
+                  "diagnostic": "supported",
+                  "basis_candidates": [
+                    "project:P"
+                  ],
+                  "assessment_cutoff": 70
+                }
+              },
+              "evidence": "gitlab:event:event:1"
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M11",
+      "description": "Exact redelivery and input permutation preserve the full interpreted result and selected evidence.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          },
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 100,
+            "retracted": true,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:100"
+          },
+          {
+            "episode_id": "account:replacement",
+            "account_id": "account:git",
+            "person_id": "person:B",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 100,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:replacement:100"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [
+          {
+            "claim_id": "source:A",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:source:A:80"
+          },
+          {
+            "claim_id": "derived:A",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "derived",
+            "meaning": "actor",
+            "knowledge_cutoff": 70,
+            "rule_version": "account_history_v1",
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:derived:A:80"
+          },
+          {
+            "claim_id": "derived:unsupported",
+            "event_id": "event:1",
+            "target_id": "person:B",
+            "kind": "derived",
+            "meaning": "actor",
+            "knowledge_cutoff": 70,
+            "rule_version": "account_history_v1",
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:derived:unsupported:80"
+          },
+          {
+            "claim_id": "legacy:A",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "legacy",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:legacy:A:80"
+          },
+          {
+            "claim_id": "claim:withdrawn",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:claim:withdrawn:80"
+          },
+          {
+            "claim_id": "claim:withdrawn",
+            "event_id": "event:1",
+            "target_id": "person:A",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 110,
+            "retracted": true,
+            "record_source": "institutional",
+            "evidence": "claim:claim:withdrawn:110"
+          }
+        ],
+        "project_claims": [
+          {
+            "claim_id": "derived:project",
+            "event_id": "event:1",
+            "target_id": "project:P",
+            "kind": "derived",
+            "meaning": "object_project",
+            "knowledge_cutoff": 70,
+            "rule_version": "object_history_v1",
+            "loaded_at": 80,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:derived:project:80"
+          }
+        ]
+      },
+      "snapshots": [
+        {
+          "cutoff": 120,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {
+                "source:A": {
+                  "diagnostic": "disagrees",
+                  "basis_candidates": [
+                    "person:B"
+                  ],
+                  "assessment_cutoff": 120
+                },
+                "derived:A": {
+                  "diagnostic": "supported",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 70
+                },
+                "derived:unsupported": {
+                  "diagnostic": "unsupported",
+                  "basis_candidates": [
+                    "person:A"
+                  ],
+                  "assessment_cutoff": 70
+                },
+                "legacy:A": {
+                  "diagnostic": "unqualified",
+                  "basis_candidates": null,
+                  "assessment_cutoff": null
+                }
+              },
+              "project_claims": {
+                "derived:project": {
+                  "diagnostic": "supported",
+                  "basis_candidates": [
+                    "project:P"
+                  ],
+                  "assessment_cutoff": 70
+                }
+              },
+              "evidence": "gitlab:event:event:1"
+            }
+          }
+        }
+      ],
+      "properties": [
+        "duplicate_and_reverse"
+      ]
+    },
+    {
+      "id": "M12",
+      "description": "Appending future versions leaves a fixed past knowledge snapshot unchanged.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 50,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          },
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 150,
+            "retracted": true,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:150"
+          },
+          {
+            "episode_id": "future:B",
+            "account_id": "account:git",
+            "person_id": "person:B",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 150,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:future:B:150"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          },
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 150,
+            "retracted": true,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:150"
+          },
+          {
+            "episode_id": "future:Q",
+            "object_id": "object:git",
+            "project_id": "project:Q",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 150,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:future:Q:150"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [
+          {
+            "claim_id": "future:assertion",
+            "event_id": "event:1",
+            "target_id": "person:B",
+            "kind": "source",
+            "meaning": "actor",
+            "knowledge_cutoff": null,
+            "rule_version": null,
+            "loaded_at": 160,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "claim:future:assertion:160"
+          }
+        ],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 100,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        },
+        {
+          "cutoff": 170,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:B"
+              ],
+              "object_project": [
+                "project:Q"
+              ],
+              "declared_project": [],
+              "actor_claims": {
+                "future:assertion": {
+                  "diagnostic": "agrees",
+                  "basis_candidates": [
+                    "person:B"
+                  ],
+                  "assessment_cutoff": 170
+                }
+              },
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": [
+        "remove_future_rows_same_past"
+      ]
+    },
+    {
+      "id": "M13",
+      "description": "An event is visible from its load cutoff; invalid future payload is ignored only while invisible.",
+      "fixture": {
+        "entities": [
+          {
+            "id": "person:A",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:A",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:B",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:B",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "person:C",
+            "kind": "person",
+            "source": "institutional",
+            "business_key": "person:C",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:P",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:P",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "project:Q",
+            "kind": "project",
+            "source": "institutional",
+            "business_key": "project:Q",
+            "loaded_at": 0,
+            "record_source": "institutional"
+          },
+          {
+            "id": "account:git",
+            "kind": "account",
+            "source": "gitlab",
+            "business_key": "17",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          },
+          {
+            "id": "object:git",
+            "kind": "repository",
+            "source": "gitlab",
+            "business_key": "9",
+            "loaded_at": 0,
+            "record_source": "gitlab"
+          }
+        ],
+        "events": [
+          {
+            "id": "event:1",
+            "source": "gitlab",
+            "business_key": "event:1",
+            "account_id": "account:git",
+            "object_id": "object:git",
+            "occurred_at": 5,
+            "loaded_at": 100,
+            "record_source": "gitlab",
+            "evidence": "gitlab:event:event:1"
+          }
+        ],
+        "account_episodes": [
+          {
+            "episode_id": "account:initial",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:account:initial:60"
+          },
+          {
+            "episode_id": "future:invalid",
+            "account_id": "account:git",
+            "person_id": "person:A",
+            "valid_from": 20,
+            "valid_to": 10,
+            "loaded_at": 150,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:future:invalid:150"
+          }
+        ],
+        "project_episodes": [
+          {
+            "episode_id": "project:initial",
+            "object_id": "object:git",
+            "project_id": "project:P",
+            "valid_from": null,
+            "valid_to": null,
+            "loaded_at": 60,
+            "retracted": false,
+            "record_source": "institutional",
+            "evidence": "registry:project:initial:60"
+          }
+        ],
+        "memberships": [],
+        "actor_claims": [],
+        "project_claims": []
+      },
+      "snapshots": [
+        {
+          "cutoff": 99,
+          "expected": {}
+        },
+        {
+          "cutoff": 100,
+          "expected": {
+            "event:1": {
+              "actor": [
+                "person:A"
+              ],
+              "object_project": [
+                "project:P"
+              ],
+              "declared_project": [],
+              "actor_claims": {},
+              "project_claims": {}
+            }
+          }
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "M14",
+      "description": "Invalid identities, source scopes and reference chronology are rejected.",
+      "rejects": [
+        {
+          "label": "same_source_business_key_different_identity",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "account:alias",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "conflicting_entity_identity",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "changed",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "missing_observed_account",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "missing",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "wrong_kind_observed_account",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "person:A",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "cross_source_event_account",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "zulip",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "cross_source_event_object",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:other",
+                "kind": "repository",
+                "source": "other",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "other"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:other",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "immutable_event_identity",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              },
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "other",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:other"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "same_source_event_key_different_identity",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              },
+              {
+                "id": "event:alias",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "event_predates_observed_account",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 55,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "membership_kind_mismatch",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [
+              {
+                "membership_id": "member:wrong",
+                "person_id": "account:git",
+                "project_id": "project:P",
+                "loaded_at": 70,
+                "record_source": "institutional"
+              }
+            ],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "description": "Temporal histories reject conflicts and invalid visible revisions before version selection.",
+      "rejects": [
+        {
+          "label": "same_time_version_conflict",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              },
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": 1,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "episode_endpoint_change",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              },
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:B",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 100,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:100"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "empty_interval",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": 10,
+                "valid_to": 10,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "reversed_interval",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": 20,
+                "valid_to": 10,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "fractional_time",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": 0.5,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "non_boolean_retraction",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": 1,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "boolean_knowledge_time",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": true,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "future_invalid_payload_rejected_when_visible",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 100,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              },
+              {
+                "episode_id": "future:invalid",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": 20,
+                "valid_to": 10,
+                "loaded_at": 150,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:future:invalid:150"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 160
+        },
+        {
+          "label": "superseded_invalid_version_not_hidden",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": 20,
+                "valid_to": 10,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              },
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 100,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:100"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": []
+          },
+          "cutoff": 200
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "description": "Claim identity, references and derivation metadata are validated independently of mapping answers.",
+      "rejects": [
+        {
+          "label": "future_knowledge_claim",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:A",
+                "kind": "derived",
+                "meaning": "actor",
+                "knowledge_cutoff": 90,
+                "rule_version": "account_history_v1",
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "unregistered_derivation_rule",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:A",
+                "kind": "derived",
+                "meaning": "actor",
+                "knowledge_cutoff": 70,
+                "rule_version": "claim_itself",
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "source_claim_with_derivation_metadata",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:A",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": 70,
+                "rule_version": "account_history_v1",
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "wrong_target_kind",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "project:P",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": null,
+                "rule_version": null,
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "missing_event",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "missing",
+                "target_id": "person:A",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": null,
+                "rule_version": null,
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "claim_predates_event",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:A",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": null,
+                "rule_version": null,
+                "loaded_at": 40,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:40"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "changed_claim_identity",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:A",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": null,
+                "rule_version": null,
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              },
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:B",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": null,
+                "rule_version": null,
+                "loaded_at": 100,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:100"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "same_time_claim_conflict",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:A",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": null,
+                "rule_version": null,
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              },
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "person:A",
+                "kind": "source",
+                "meaning": "actor",
+                "knowledge_cutoff": null,
+                "rule_version": null,
+                "loaded_at": 80,
+                "retracted": true,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              }
+            ],
+            "project_claims": []
+          },
+          "cutoff": 200
+        },
+        {
+          "label": "derived_claim_unsupported_meaning",
+          "fixture": {
+            "entities": [
+              {
+                "id": "person:A",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:A",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:B",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:B",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "person:C",
+                "kind": "person",
+                "source": "institutional",
+                "business_key": "person:C",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:P",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:P",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "project:Q",
+                "kind": "project",
+                "source": "institutional",
+                "business_key": "project:Q",
+                "loaded_at": 0,
+                "record_source": "institutional"
+              },
+              {
+                "id": "account:git",
+                "kind": "account",
+                "source": "gitlab",
+                "business_key": "17",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              },
+              {
+                "id": "object:git",
+                "kind": "repository",
+                "source": "gitlab",
+                "business_key": "9",
+                "loaded_at": 0,
+                "record_source": "gitlab"
+              }
+            ],
+            "events": [
+              {
+                "id": "event:1",
+                "source": "gitlab",
+                "business_key": "event:1",
+                "account_id": "account:git",
+                "object_id": "object:git",
+                "occurred_at": 5,
+                "loaded_at": 50,
+                "record_source": "gitlab",
+                "evidence": "gitlab:event:event:1"
+              }
+            ],
+            "account_episodes": [
+              {
+                "episode_id": "account:initial",
+                "account_id": "account:git",
+                "person_id": "person:A",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:account:initial:60"
+              }
+            ],
+            "project_episodes": [
+              {
+                "episode_id": "project:initial",
+                "object_id": "object:git",
+                "project_id": "project:P",
+                "valid_from": null,
+                "valid_to": null,
+                "loaded_at": 60,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "registry:project:initial:60"
+              }
+            ],
+            "memberships": [],
+            "actor_claims": [],
+            "project_claims": [
+              {
+                "claim_id": "bad",
+                "event_id": "event:1",
+                "target_id": "project:P",
+                "kind": "derived",
+                "meaning": "declared_project",
+                "knowledge_cutoff": 70,
+                "rule_version": "object_history_v1",
+                "loaded_at": 80,
+                "retracted": false,
+                "record_source": "institutional",
+                "evidence": "claim:bad:80"
+              }
+            ]
+          },
+          "cutoff": 200
+        }
+      ]
+    }
+  ]
+}

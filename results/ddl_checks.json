@@ -1,0 +1,1051 @@
+{
+  "checked_at_utc": "2026-11-16T21:05:38.605466+00:00",
+  "scope": "Original supplied application DDL; isolated namespaces; synthetic storage probes only; no ETL or analytical timings",
+  "namespace_change_only": true,
+  "groups": [
+    {
+      "name": "datavault",
+      "original_namespace": "datavault",
+      "sources": [
+        {
+          "path": "datavault/ddl.sql",
+          "sha256": "30807a8a32cd6241a214b51cd77d7ccfa81a7e50cdbb81a95e0529b57fe06179",
+          "statements": [
+            {
+              "index": 1,
+              "original_sql": "-- Исторический слой Data Vault 2.0.\n-- ClickHouse DDL: Hubs, Links и Satellites.\n\nCREATE DATABASE IF NOT EXISTS datavault;",
+              "executed_sql": "-- Исторический слой Data Vault 2.0.\n-- ClickHouse DDL: Hubs, Links и Satellites.\n\nCREATE DATABASE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09;",
+              "status": "executed"
+            },
+            {
+              "index": 2,
+              "original_sql": "-- ============================================================\n-- Hubs\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS datavault.h_person\n(\n    person_hk UInt64,\n    person_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY person_hk;",
+              "executed_sql": "-- ============================================================\n-- Hubs\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_person\n(\n    person_hk UInt64,\n    person_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY person_hk;",
+              "status": "executed"
+            },
+            {
+              "index": 3,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.h_project\n(\n    project_hk UInt64,\n    project_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY project_hk;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_project\n(\n    project_hk UInt64,\n    project_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY project_hk;",
+              "status": "executed"
+            },
+            {
+              "index": 4,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.h_platform\n(\n    platform_hk UInt64,\n    platform_code LowCardinality(String),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY platform_hk;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_platform\n(\n    platform_hk UInt64,\n    platform_code LowCardinality(String),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY platform_hk;",
+              "status": "executed"
+            },
+            {
+              "index": 5,
+              "original_sql": "-- Идентификатор объекта платформы рассматривается вместе с platform_hk:\n-- одинаковые локальные id в разных источниках не должны давать один ключ.\n\nCREATE TABLE IF NOT EXISTS datavault.h_platform_account\n(\n    account_hk UInt64,\n    platform_hk UInt64,\n    account_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, account_hk);",
+              "executed_sql": "-- Идентификатор объекта платформы рассматривается вместе с platform_hk:\n-- одинаковые локальные id в разных источниках не должны давать один ключ.\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_platform_account\n(\n    account_hk UInt64,\n    platform_hk UInt64,\n    account_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, account_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 6,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.h_repository\n(\n    repository_hk UInt64,\n    repository_bk String,\n    platform_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, repository_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_repository\n(\n    repository_hk UInt64,\n    repository_bk String,\n    platform_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, repository_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 7,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.h_stream_topic\n(\n    stream_topic_hk UInt64,\n    platform_hk UInt64,\n    stream_topic_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, stream_topic_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_stream_topic\n(\n    stream_topic_hk UInt64,\n    platform_hk UInt64,\n    stream_topic_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, stream_topic_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 8,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.h_task_card\n(\n    task_card_hk UInt64,\n    platform_hk UInt64,\n    card_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, task_card_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_task_card\n(\n    task_card_hk UInt64,\n    platform_hk UInt64,\n    card_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, task_card_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 9,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.h_activity_event\n(\n    activity_event_hk UInt64,\n    source_event_bk String,\n    platform_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, activity_event_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_activity_event\n(\n    activity_event_hk UInt64,\n    source_event_bk String,\n    platform_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, activity_event_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 10,
+              "original_sql": "-- ============================================================\n-- Links\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS datavault.l_person_platform_account\n(\n    link_hk UInt64,\n    person_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (person_hk, account_hk, link_hk);",
+              "executed_sql": "-- ============================================================\n-- Links\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_person_platform_account\n(\n    link_hk UInt64,\n    person_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (person_hk, account_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 11,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_person_project\n(\n    link_hk UInt64,\n    person_hk UInt64,\n    project_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (person_hk, project_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_person_project\n(\n    link_hk UInt64,\n    person_hk UInt64,\n    project_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (person_hk, project_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 12,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_project_repository\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    repository_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, repository_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_repository\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    repository_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, repository_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 13,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_project_stream_topic\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    stream_topic_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, stream_topic_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_stream_topic\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    stream_topic_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, stream_topic_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 14,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_project_task_card\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, task_card_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_task_card\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, task_card_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 15,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_activity_actor\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    person_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (activity_event_hk, person_hk, account_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_actor\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    person_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (activity_event_hk, person_hk, account_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 16,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_activity_project\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    project_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (project_hk, activity_event_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_project\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    project_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (project_hk, activity_event_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 17,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_activity_repository\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    repository_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (repository_hk, activity_event_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_repository\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    repository_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (repository_hk, activity_event_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 18,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_activity_stream_topic\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    stream_topic_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (stream_topic_hk, activity_event_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_stream_topic\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    stream_topic_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (stream_topic_hk, activity_event_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 19,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.l_activity_task_card\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    task_card_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (task_card_hk, activity_event_hk, link_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_task_card\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    task_card_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (task_card_hk, activity_event_hk, link_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 20,
+              "original_sql": "-- ============================================================\n-- Satellites\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS datavault.s_platform_attributes\n(\n    platform_hk UInt64,\n    platform_name String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (platform_hk, load_dt);",
+              "executed_sql": "-- ============================================================\n-- Satellites\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_platform_attributes\n(\n    platform_hk UInt64,\n    platform_name String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (platform_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 21,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_person_platform_account_effectivity\n(\n    link_hk UInt64,\n    valid_from Nullable(DateTime),\n    valid_to Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (link_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_platform_account_effectivity\n(\n    link_hk UInt64,\n    valid_from Nullable(DateTime),\n    valid_to Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (link_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 22,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_person_project_membership\n(\n    link_hk UInt64,\n    project_role LowCardinality(String),\n    project_status LowCardinality(String),\n    changed_at Nullable(DateTime),\n    work_started_at Nullable(DateTime),\n    work_ended_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (link_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_project_membership\n(\n    link_hk UInt64,\n    project_role LowCardinality(String),\n    project_status LowCardinality(String),\n    changed_at Nullable(DateTime),\n    work_started_at Nullable(DateTime),\n    work_ended_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (link_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 23,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_activity_event_attributes\n(\n    activity_event_hk UInt64,\n    event_type LowCardinality(String),\n    event_ts DateTime,\n    event_date Date MATERIALIZED toDate(event_ts),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(event_date)\nORDER BY (activity_event_hk, event_ts, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_event_attributes\n(\n    activity_event_hk UInt64,\n    event_type LowCardinality(String),\n    event_ts DateTime,\n    event_date Date MATERIALIZED toDate(event_ts),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(event_date)\nORDER BY (activity_event_hk, event_ts, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 24,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_person_profile\n(\n    person_hk UInt64,\n    full_name_hash String,\n    first_name_hash String,\n    last_name_hash String,\n    middle_name_hash String,\n    edu_group LowCardinality(String),\n    is_student Bool,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (person_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_profile\n(\n    person_hk UInt64,\n    full_name_hash String,\n    first_name_hash String,\n    last_name_hash String,\n    middle_name_hash String,\n    edu_group LowCardinality(String),\n    is_student Bool,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (person_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 25,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_person_email_hash\n(\n    person_hk UInt64,\n    email_hash String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (person_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_email_hash\n(\n    person_hk UInt64,\n    email_hash String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (person_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 26,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_project_attributes\n(\n    project_hk UInt64,\n    project_name String,\n    study_year LowCardinality(String),\n    date_start Nullable(DateTime),\n    date_finish Nullable(DateTime),\n    project_type LowCardinality(String),\n    department LowCardinality(String),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (project_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_attributes\n(\n    project_hk UInt64,\n    project_name String,\n    study_year LowCardinality(String),\n    date_start Nullable(DateTime),\n    date_finish Nullable(DateTime),\n    project_type LowCardinality(String),\n    department LowCardinality(String),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (project_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 27,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_platform_account_attributes\n(\n    account_hk UInt64,\n    username_hash String,\n    display_name_hash String,\n    profile_url String,\n    account_created_at Nullable(DateTime),\n    last_activity_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (account_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_platform_account_attributes\n(\n    account_hk UInt64,\n    username_hash String,\n    display_name_hash String,\n    profile_url String,\n    account_created_at Nullable(DateTime),\n    last_activity_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (account_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 28,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_repository_attributes\n(\n    repository_hk UInt64,\n    repository_name String,\n    repository_url String,\n    languages Array(String),\n    repository_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (repository_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_repository_attributes\n(\n    repository_hk UInt64,\n    repository_name String,\n    repository_url String,\n    languages Array(String),\n    repository_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (repository_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 29,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_stream_topic_attributes\n(\n    stream_topic_hk UInt64,\n    stream_name String,\n    topic_name String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (stream_topic_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_stream_topic_attributes\n(\n    stream_topic_hk UInt64,\n    stream_name String,\n    topic_name String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (stream_topic_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 30,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_task_card_attributes\n(\n    task_card_hk UInt64,\n    card_title String,\n    card_description String,\n    board_title String,\n    card_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (task_card_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_task_card_attributes\n(\n    task_card_hk UInt64,\n    card_title String,\n    card_description String,\n    board_title String,\n    card_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (task_card_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 31,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_gitlab_commit_details\n(\n    activity_event_hk UInt64,\n    commit_id UInt64,\n    commit_sha String,\n    author_name_hash String,\n    author_email_hash String,\n    commit_message String,\n    additions UInt32,\n    deletions UInt32,\n    total_changes UInt32,\n    committed_at DateTime,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(committed_at)\nORDER BY (activity_event_hk, committed_at, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_gitlab_commit_details\n(\n    activity_event_hk UInt64,\n    commit_id UInt64,\n    commit_sha String,\n    author_name_hash String,\n    author_email_hash String,\n    commit_message String,\n    additions UInt32,\n    deletions UInt32,\n    total_changes UInt32,\n    committed_at DateTime,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(committed_at)\nORDER BY (activity_event_hk, committed_at, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 32,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_zulip_message_details\n(\n    activity_event_hk UInt64,\n    message_id UInt64,\n    message_content String,\n    event_name LowCardinality(String),\n    stream_name String,\n    topic_name String,\n    message_ts DateTime,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(message_ts)\nORDER BY (activity_event_hk, message_ts, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_zulip_message_details\n(\n    activity_event_hk UInt64,\n    message_id UInt64,\n    message_content String,\n    event_name LowCardinality(String),\n    stream_name String,\n    topic_name String,\n    message_ts DateTime,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(message_ts)\nORDER BY (activity_event_hk, message_ts, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 33,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_wekan_card_event_details\n(\n    activity_event_hk UInt64,\n    card_id String,\n    event_name LowCardinality(String),\n    creator_account_hk UInt64,\n    assignee_account_hk UInt64,\n    card_status LowCardinality(String),\n    hours UInt16,\n    is_completed Bool,\n    card_updated_at Nullable(DateTime),\n    card_completed_at Nullable(DateTime),\n    card_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(coalesce(card_updated_at, card_created_at, toDateTime('1970-01-01 00:00:00')))\nORDER BY (activity_event_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_wekan_card_event_details\n(\n    activity_event_hk UInt64,\n    card_id String,\n    event_name LowCardinality(String),\n    creator_account_hk UInt64,\n    assignee_account_hk UInt64,\n    card_status LowCardinality(String),\n    hours UInt16,\n    is_completed Bool,\n    card_updated_at Nullable(DateTime),\n    card_completed_at Nullable(DateTime),\n    card_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(coalesce(card_updated_at, card_created_at, toDateTime('1970-01-01 00:00:00')))\nORDER BY (activity_event_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 34,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_activity_event_metrics\n(\n    activity_event_hk UInt64,\n    metrics Map(LowCardinality(String), Float64),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (activity_event_hk, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_event_metrics\n(\n    activity_event_hk UInt64,\n    metrics Map(LowCardinality(String), Float64),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (activity_event_hk, load_dt);",
+              "status": "executed"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "path": "datavault/model_extensions.sql",
+          "sha256": "76784247364fd7cbd147ff3b2cf557993e5b910b0b0e1c5127061230fbedbfa4",
+          "statements": [
+            {
+              "index": 1,
+              "original_sql": "-- Additive structures for the explicitly qualified model contract.\n-- Run only after ddl.sql in a separately prepared deployment.\n-- Executable ClickHouse DDL; the separate DDL verification records its engine and table inventory.\n-- It does not migrate existing rows, infer missing valid-time history, or assign\n-- assertion metadata to unqualified legacy L_ACTIVITY_ACTOR/PROJECT records.\n-- Base: 8 Hubs, 10 Links, 15 Satellites. Added: 1 Link, 6 Satellites.\n-- Resulting declared structure: 8 Hubs, 11 Links, 21 Satellites.\n\n-- Observed account belongs to the source event. It does not depend on PERSON.\n-- The loading contract enforces one immutable account for a source event,\n-- namespace-compatible endpoints, and event/source identity uniqueness.\nCREATE TABLE IF NOT EXISTS datavault.l_activity_account\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3, 'UTC'),\n    record_source LowCardinality(String),\n    source_ref String\n)\nENGINE = MergeTree\nORDER BY (activity_event_hk, account_hk, link_hk, load_dt);",
+              "executed_sql": "-- Additive structures for the explicitly qualified model contract.\n-- Run only after ddl.sql in a separately prepared deployment.\n-- Executable ClickHouse DDL; the separate DDL verification records its engine and table inventory.\n-- It does not migrate existing rows, infer missing valid-time history, or assign\n-- assertion metadata to unqualified legacy L_ACTIVITY_ACTOR/PROJECT records.\n-- Base: 8 Hubs, 10 Links, 15 Satellites. Added: 1 Link, 6 Satellites.\n-- Resulting declared structure: 8 Hubs, 11 Links, 21 Satellites.\n\n-- Observed account belongs to the source event. It does not depend on PERSON.\n-- The loading contract enforces one immutable account for a source event,\n-- namespace-compatible endpoints, and event/source identity uniqueness.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_account\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3, 'UTC'),\n    record_source LowCardinality(String),\n    source_ref String\n)\nENGINE = MergeTree\nORDER BY (activity_event_hk, account_hk, link_hk, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 2,
+              "original_sql": "-- A Link identifies an immutable endpoint tuple. episode_id identifies an\n-- independently correctable occurrence of that relationship. It must be stable\n-- across corrections and must not be derived from a correctable validity bound.\n-- None/NULL lower and upper bounds mean -infinity and +infinity respectively.\n-- Latest visible version is selected per (link_hk, episode_id), BEFORE testing\n-- retraction and valid_from <= event_ts < valid_to.\nCREATE TABLE IF NOT EXISTS datavault.s_person_platform_account_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "executed_sql": "-- A Link identifies an immutable endpoint tuple. episode_id identifies an\n-- independently correctable occurrence of that relationship. It must be stable\n-- across corrections and must not be derived from a correctable validity bound.\n-- None/NULL lower and upper bounds mean -infinity and +infinity respectively.\n-- Latest visible version is selected per (link_hk, episode_id), BEFORE testing\n-- retraction and valid_from <= event_ts < valid_to.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_platform_account_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 3,
+              "original_sql": "-- A project association has a specifically declared meaning: the educational\n-- project associated with this service object. It does not follow from a\n-- person's membership in projects, and need not equal a separately declared\n-- project on an event when that declaration has a different meaning.\nCREATE TABLE IF NOT EXISTS datavault.s_project_repository_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "executed_sql": "-- A project association has a specifically declared meaning: the educational\n-- project associated with this service object. It does not follow from a\n-- person's membership in projects, and need not equal a separately declared\n-- project on an event when that declaration has a different meaning.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_repository_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 4,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_project_stream_topic_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_stream_topic_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 5,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datavault.s_project_task_card_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_task_card_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 6,
+              "original_sql": "-- A direct activity relation records an assertion. It is not silently replaced\n-- with the context obtained at an arbitrary later cutoff. Several assertions\n-- may support the same endpoint tuple and have distinct assertion_id values.\n-- claim_kind is source | derived | legacy; relation_meaning for actor is actor.\n-- A derived assertion uses account_history_v1 and an explicit knowledge_cutoff.\n-- Source and legacy assertions have NULL knowledge_cutoff and rule_version.\nCREATE TABLE IF NOT EXISTS datavault.s_activity_actor_assertion\n(\n    link_hk UInt64,\n    assertion_id String,\n    claim_kind LowCardinality(String),\n    relation_meaning LowCardinality(String),\n    knowledge_cutoff Nullable(DateTime64(3, 'UTC')),\n    rule_version Nullable(String),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, assertion_id, load_dt);",
+              "executed_sql": "-- A direct activity relation records an assertion. It is not silently replaced\n-- with the context obtained at an arbitrary later cutoff. Several assertions\n-- may support the same endpoint tuple and have distinct assertion_id values.\n-- claim_kind is source | derived | legacy; relation_meaning for actor is actor.\n-- A derived assertion uses account_history_v1 and an explicit knowledge_cutoff.\n-- Source and legacy assertions have NULL knowledge_cutoff and rule_version.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_actor_assertion\n(\n    link_hk UInt64,\n    assertion_id String,\n    claim_kind LowCardinality(String),\n    relation_meaning LowCardinality(String),\n    knowledge_cutoff Nullable(DateTime64(3, 'UTC')),\n    rule_version Nullable(String),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, assertion_id, load_dt);",
+              "status": "executed"
+            },
+            {
+              "index": 7,
+              "original_sql": "-- Project meanings are declared_project | object_project. They are separate\n-- output channels. Only object_project has the implemented derivation rule\n-- object_history_v1. No project-membership shortcut or implicit priority is used.\nCREATE TABLE IF NOT EXISTS datavault.s_activity_project_assertion\n(\n    link_hk UInt64,\n    assertion_id String,\n    claim_kind LowCardinality(String),\n    relation_meaning LowCardinality(String),\n    knowledge_cutoff Nullable(DateTime64(3, 'UTC')),\n    rule_version Nullable(String),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, assertion_id, load_dt);",
+              "executed_sql": "-- Project meanings are declared_project | object_project. They are separate\n-- output channels. Only object_project has the implemented derivation rule\n-- object_history_v1. No project-membership shortcut or implicit priority is used.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_project_assertion\n(\n    link_hk UInt64,\n    assertion_id String,\n    claim_kind LowCardinality(String),\n    relation_meaning LowCardinality(String),\n    knowledge_cutoff Nullable(DateTime64(3, 'UTC')),\n    rule_version Nullable(String),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, assertion_id, load_dt);",
+              "status": "executed"
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "execution_namespace": "dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09",
+      "base_counts": {
+        "tables": 33,
+        "engines": {
+          "MergeTree": 18,
+          "ReplacingMergeTree": 15
+        },
+        "hubs": 8,
+        "links": 10,
+        "satellites": 15
+      },
+      "environment": {
+        "mode": "chdb-embedded",
+        "engine_version": "26.11.1.1",
+        "python_version": "3.12.14",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "architecture": "x86_64",
+        "settings": {
+          "join_use_nulls": "1",
+          "max_threads": "2",
+          "output_format_json_quote_64bit_integers": "0"
+        },
+        "package_versions": {
+          "chdb": "4.4.0",
+          "chdb-core": "26.11.1",
+          "pyarrow": "26.0.1",
+          "pandas": "2.2.3",
+          "numpy": "2.3.5"
+        },
+        "database": "dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09",
+        "tables": [
+          {
+            "name": "h_activity_event",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_activity_event (`activity_event_hk` UInt64, `source_event_bk` String, `platform_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (platform_hk, activity_event_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "h_person",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_person (`person_hk` UInt64, `person_bk` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY person_hk SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "h_platform",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_platform (`platform_hk` UInt64, `platform_code` LowCardinality(String), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY platform_hk SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "h_platform_account",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_platform_account (`account_hk` UInt64, `platform_hk` UInt64, `account_bk` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (platform_hk, account_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "h_project",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_project (`project_hk` UInt64, `project_bk` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY project_hk SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "h_repository",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_repository (`repository_hk` UInt64, `repository_bk` String, `platform_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (platform_hk, repository_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "h_stream_topic",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_stream_topic (`stream_topic_hk` UInt64, `platform_hk` UInt64, `stream_topic_bk` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (platform_hk, stream_topic_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "h_task_card",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_task_card (`task_card_hk` UInt64, `platform_hk` UInt64, `card_bk` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (platform_hk, task_card_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_activity_account",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_account (`link_hk` UInt64, `activity_event_hk` UInt64, `account_hk` UInt64, `load_dt` DateTime64(3, 'UTC'), `record_source` LowCardinality(String), `source_ref` String) ENGINE = MergeTree ORDER BY (activity_event_hk, account_hk, link_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_activity_actor",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_actor (`link_hk` UInt64, `activity_event_hk` UInt64, `person_hk` UInt64, `account_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree PARTITION BY intDiv(activity_event_hk, 1000000000) ORDER BY (activity_event_hk, person_hk, account_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_activity_project",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_project (`link_hk` UInt64, `activity_event_hk` UInt64, `project_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree PARTITION BY intDiv(activity_event_hk, 1000000000) ORDER BY (project_hk, activity_event_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_activity_repository",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_repository (`link_hk` UInt64, `activity_event_hk` UInt64, `repository_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree PARTITION BY intDiv(activity_event_hk, 1000000000) ORDER BY (repository_hk, activity_event_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_activity_stream_topic",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_stream_topic (`link_hk` UInt64, `activity_event_hk` UInt64, `stream_topic_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree PARTITION BY intDiv(activity_event_hk, 1000000000) ORDER BY (stream_topic_hk, activity_event_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_activity_task_card",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_task_card (`link_hk` UInt64, `activity_event_hk` UInt64, `task_card_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree PARTITION BY intDiv(activity_event_hk, 1000000000) ORDER BY (task_card_hk, activity_event_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_person_platform_account",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_person_platform_account (`link_hk` UInt64, `person_hk` UInt64, `account_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (person_hk, account_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_person_project",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_person_project (`link_hk` UInt64, `person_hk` UInt64, `project_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (person_hk, project_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_project_repository",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_repository (`link_hk` UInt64, `project_hk` UInt64, `repository_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (project_hk, repository_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_project_stream_topic",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_stream_topic (`link_hk` UInt64, `project_hk` UInt64, `stream_topic_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (project_hk, stream_topic_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "l_project_task_card",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_task_card (`link_hk` UInt64, `project_hk` UInt64, `task_card_hk` UInt64, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String)) ENGINE = MergeTree ORDER BY (project_hk, task_card_hk, link_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_activity_actor_assertion",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_actor_assertion (`link_hk` UInt64, `assertion_id` String, `claim_kind` LowCardinality(String), `relation_meaning` LowCardinality(String), `knowledge_cutoff` Nullable(DateTime64(3, 'UTC')), `rule_version` Nullable(String), `load_dt` DateTime64(3, 'UTC'), `is_retracted` Bool, `record_source` LowCardinality(String), `source_ref` String, `hashdiff` String) ENGINE = MergeTree ORDER BY (link_hk, assertion_id, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_activity_event_attributes",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_event_attributes (`activity_event_hk` UInt64, `event_type` LowCardinality(String), `event_ts` DateTime, `event_date` Date MATERIALIZED toDate(event_ts), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) PARTITION BY toYYYYMM(event_date) ORDER BY (activity_event_hk, event_ts, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_activity_event_metrics",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_event_metrics (`activity_event_hk` UInt64, `metrics` Map(LowCardinality(String), Float64), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (activity_event_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_activity_project_assertion",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_project_assertion (`link_hk` UInt64, `assertion_id` String, `claim_kind` LowCardinality(String), `relation_meaning` LowCardinality(String), `knowledge_cutoff` Nullable(DateTime64(3, 'UTC')), `rule_version` Nullable(String), `load_dt` DateTime64(3, 'UTC'), `is_retracted` Bool, `record_source` LowCardinality(String), `source_ref` String, `hashdiff` String) ENGINE = MergeTree ORDER BY (link_hk, assertion_id, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_gitlab_commit_details",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_gitlab_commit_details (`activity_event_hk` UInt64, `commit_id` UInt64, `commit_sha` String, `author_name_hash` String, `author_email_hash` String, `commit_message` String, `additions` UInt32, `deletions` UInt32, `total_changes` UInt32, `committed_at` DateTime, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) PARTITION BY toYYYYMM(committed_at) ORDER BY (activity_event_hk, committed_at, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_person_email_hash",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_email_hash (`person_hk` UInt64, `email_hash` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (person_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_person_platform_account_effectivity",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_platform_account_effectivity (`link_hk` UInt64, `valid_from` Nullable(DateTime), `valid_to` Nullable(DateTime), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (link_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_person_platform_account_episode",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_platform_account_episode (`link_hk` UInt64, `episode_id` String, `valid_from` Nullable(DateTime64(3, 'UTC')), `valid_to` Nullable(DateTime64(3, 'UTC')), `load_dt` DateTime64(3, 'UTC'), `is_retracted` Bool, `record_source` LowCardinality(String), `source_ref` String, `hashdiff` String) ENGINE = MergeTree ORDER BY (link_hk, episode_id, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_person_profile",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_profile (`person_hk` UInt64, `full_name_hash` String, `first_name_hash` String, `last_name_hash` String, `middle_name_hash` String, `edu_group` LowCardinality(String), `is_student` Bool, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (person_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_person_project_membership",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_project_membership (`link_hk` UInt64, `project_role` LowCardinality(String), `project_status` LowCardinality(String), `changed_at` Nullable(DateTime), `work_started_at` Nullable(DateTime), `work_ended_at` Nullable(DateTime), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (link_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_platform_account_attributes",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_platform_account_attributes (`account_hk` UInt64, `username_hash` String, `display_name_hash` String, `profile_url` String, `account_created_at` Nullable(DateTime), `last_activity_at` Nullable(DateTime), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (account_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_platform_attributes",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_platform_attributes (`platform_hk` UInt64, `platform_name` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (platform_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_project_attributes",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_attributes (`project_hk` UInt64, `project_name` String, `study_year` LowCardinality(String), `date_start` Nullable(DateTime), `date_finish` Nullable(DateTime), `project_type` LowCardinality(String), `department` LowCardinality(String), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (project_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_project_repository_episode",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_repository_episode (`link_hk` UInt64, `episode_id` String, `valid_from` Nullable(DateTime64(3, 'UTC')), `valid_to` Nullable(DateTime64(3, 'UTC')), `load_dt` DateTime64(3, 'UTC'), `is_retracted` Bool, `record_source` LowCardinality(String), `source_ref` String, `hashdiff` String) ENGINE = MergeTree ORDER BY (link_hk, episode_id, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_project_stream_topic_episode",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_stream_topic_episode (`link_hk` UInt64, `episode_id` String, `valid_from` Nullable(DateTime64(3, 'UTC')), `valid_to` Nullable(DateTime64(3, 'UTC')), `load_dt` DateTime64(3, 'UTC'), `is_retracted` Bool, `record_source` LowCardinality(String), `source_ref` String, `hashdiff` String) ENGINE = MergeTree ORDER BY (link_hk, episode_id, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_project_task_card_episode",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_task_card_episode (`link_hk` UInt64, `episode_id` String, `valid_from` Nullable(DateTime64(3, 'UTC')), `valid_to` Nullable(DateTime64(3, 'UTC')), `load_dt` DateTime64(3, 'UTC'), `is_retracted` Bool, `record_source` LowCardinality(String), `source_ref` String, `hashdiff` String) ENGINE = MergeTree ORDER BY (link_hk, episode_id, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_repository_attributes",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_repository_attributes (`repository_hk` UInt64, `repository_name` String, `repository_url` String, `languages` Array(String), `repository_created_at` Nullable(DateTime), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (repository_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_stream_topic_attributes",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_stream_topic_attributes (`stream_topic_hk` UInt64, `stream_name` String, `topic_name` String, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (stream_topic_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_task_card_attributes",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_task_card_attributes (`task_card_hk` UInt64, `card_title` String, `card_description` String, `board_title` String, `card_created_at` Nullable(DateTime), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) ORDER BY (task_card_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_wekan_card_event_details",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_wekan_card_event_details (`activity_event_hk` UInt64, `card_id` String, `event_name` LowCardinality(String), `creator_account_hk` UInt64, `assignee_account_hk` UInt64, `card_status` LowCardinality(String), `hours` UInt16, `is_completed` Bool, `card_updated_at` Nullable(DateTime), `card_completed_at` Nullable(DateTime), `card_created_at` Nullable(DateTime), `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) PARTITION BY toYYYYMM(coalesce(card_updated_at, card_created_at, toDateTime('1970-01-01 00:00:00'))) ORDER BY (activity_event_hk, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "s_zulip_message_details",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_zulip_message_details (`activity_event_hk` UInt64, `message_id` UInt64, `message_content` String, `event_name` LowCardinality(String), `stream_name` String, `topic_name` String, `message_ts` DateTime, `load_dt` DateTime64(3) DEFAULT now64(3), `record_source` LowCardinality(String), `hashdiff` String) ENGINE = ReplacingMergeTree(load_dt) PARTITION BY toYYYYMM(message_ts) ORDER BY (activity_event_hk, message_ts, load_dt) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          }
+        ],
+        "executed_ddl": [
+          "-- Исторический слой Data Vault 2.0.\n-- ClickHouse DDL: Hubs, Links и Satellites.\n\nCREATE DATABASE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09;",
+          "-- ============================================================\n-- Hubs\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_person\n(\n    person_hk UInt64,\n    person_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY person_hk;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_project\n(\n    project_hk UInt64,\n    project_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY project_hk;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_platform\n(\n    platform_hk UInt64,\n    platform_code LowCardinality(String),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY platform_hk;",
+          "-- Идентификатор объекта платформы рассматривается вместе с platform_hk:\n-- одинаковые локальные id в разных источниках не должны давать один ключ.\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_platform_account\n(\n    account_hk UInt64,\n    platform_hk UInt64,\n    account_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, account_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_repository\n(\n    repository_hk UInt64,\n    repository_bk String,\n    platform_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, repository_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_stream_topic\n(\n    stream_topic_hk UInt64,\n    platform_hk UInt64,\n    stream_topic_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, stream_topic_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_task_card\n(\n    task_card_hk UInt64,\n    platform_hk UInt64,\n    card_bk String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, task_card_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.h_activity_event\n(\n    activity_event_hk UInt64,\n    source_event_bk String,\n    platform_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (platform_hk, activity_event_hk);",
+          "-- ============================================================\n-- Links\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_person_platform_account\n(\n    link_hk UInt64,\n    person_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (person_hk, account_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_person_project\n(\n    link_hk UInt64,\n    person_hk UInt64,\n    project_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (person_hk, project_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_repository\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    repository_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, repository_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_stream_topic\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    stream_topic_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, stream_topic_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_project_task_card\n(\n    link_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nORDER BY (project_hk, task_card_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_actor\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    person_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (activity_event_hk, person_hk, account_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_project\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    project_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (project_hk, activity_event_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_repository\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    repository_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (repository_hk, activity_event_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_stream_topic\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    stream_topic_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (stream_topic_hk, activity_event_hk, link_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_task_card\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    task_card_hk UInt64,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String)\n)\nENGINE = MergeTree\nPARTITION BY intDiv(activity_event_hk, 1000000000)\nORDER BY (task_card_hk, activity_event_hk, link_hk);",
+          "-- ============================================================\n-- Satellites\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_platform_attributes\n(\n    platform_hk UInt64,\n    platform_name String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (platform_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_platform_account_effectivity\n(\n    link_hk UInt64,\n    valid_from Nullable(DateTime),\n    valid_to Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (link_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_project_membership\n(\n    link_hk UInt64,\n    project_role LowCardinality(String),\n    project_status LowCardinality(String),\n    changed_at Nullable(DateTime),\n    work_started_at Nullable(DateTime),\n    work_ended_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (link_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_event_attributes\n(\n    activity_event_hk UInt64,\n    event_type LowCardinality(String),\n    event_ts DateTime,\n    event_date Date MATERIALIZED toDate(event_ts),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(event_date)\nORDER BY (activity_event_hk, event_ts, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_profile\n(\n    person_hk UInt64,\n    full_name_hash String,\n    first_name_hash String,\n    last_name_hash String,\n    middle_name_hash String,\n    edu_group LowCardinality(String),\n    is_student Bool,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (person_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_email_hash\n(\n    person_hk UInt64,\n    email_hash String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (person_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_attributes\n(\n    project_hk UInt64,\n    project_name String,\n    study_year LowCardinality(String),\n    date_start Nullable(DateTime),\n    date_finish Nullable(DateTime),\n    project_type LowCardinality(String),\n    department LowCardinality(String),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (project_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_platform_account_attributes\n(\n    account_hk UInt64,\n    username_hash String,\n    display_name_hash String,\n    profile_url String,\n    account_created_at Nullable(DateTime),\n    last_activity_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (account_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_repository_attributes\n(\n    repository_hk UInt64,\n    repository_name String,\n    repository_url String,\n    languages Array(String),\n    repository_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (repository_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_stream_topic_attributes\n(\n    stream_topic_hk UInt64,\n    stream_name String,\n    topic_name String,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (stream_topic_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_task_card_attributes\n(\n    task_card_hk UInt64,\n    card_title String,\n    card_description String,\n    board_title String,\n    card_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (task_card_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_gitlab_commit_details\n(\n    activity_event_hk UInt64,\n    commit_id UInt64,\n    commit_sha String,\n    author_name_hash String,\n    author_email_hash String,\n    commit_message String,\n    additions UInt32,\n    deletions UInt32,\n    total_changes UInt32,\n    committed_at DateTime,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(committed_at)\nORDER BY (activity_event_hk, committed_at, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_zulip_message_details\n(\n    activity_event_hk UInt64,\n    message_id UInt64,\n    message_content String,\n    event_name LowCardinality(String),\n    stream_name String,\n    topic_name String,\n    message_ts DateTime,\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(message_ts)\nORDER BY (activity_event_hk, message_ts, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_wekan_card_event_details\n(\n    activity_event_hk UInt64,\n    card_id String,\n    event_name LowCardinality(String),\n    creator_account_hk UInt64,\n    assignee_account_hk UInt64,\n    card_status LowCardinality(String),\n    hours UInt16,\n    is_completed Bool,\n    card_updated_at Nullable(DateTime),\n    card_completed_at Nullable(DateTime),\n    card_created_at Nullable(DateTime),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nPARTITION BY toYYYYMM(coalesce(card_updated_at, card_created_at, toDateTime('1970-01-01 00:00:00')))\nORDER BY (activity_event_hk, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_event_metrics\n(\n    activity_event_hk UInt64,\n    metrics Map(LowCardinality(String), Float64),\n    load_dt DateTime64(3) DEFAULT now64(3),\n    record_source LowCardinality(String),\n    hashdiff String\n)\nENGINE = ReplacingMergeTree(load_dt)\nORDER BY (activity_event_hk, load_dt);",
+          "-- Additive structures for the explicitly qualified model contract.\n-- Run only after ddl.sql in a separately prepared deployment.\n-- Executable ClickHouse DDL; the separate DDL verification records its engine and table inventory.\n-- It does not migrate existing rows, infer missing valid-time history, or assign\n-- assertion metadata to unqualified legacy L_ACTIVITY_ACTOR/PROJECT records.\n-- Base: 8 Hubs, 10 Links, 15 Satellites. Added: 1 Link, 6 Satellites.\n-- Resulting declared structure: 8 Hubs, 11 Links, 21 Satellites.\n\n-- Observed account belongs to the source event. It does not depend on PERSON.\n-- The loading contract enforces one immutable account for a source event,\n-- namespace-compatible endpoints, and event/source identity uniqueness.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.l_activity_account\n(\n    link_hk UInt64,\n    activity_event_hk UInt64,\n    account_hk UInt64,\n    load_dt DateTime64(3, 'UTC'),\n    record_source LowCardinality(String),\n    source_ref String\n)\nENGINE = MergeTree\nORDER BY (activity_event_hk, account_hk, link_hk, load_dt);",
+          "-- A Link identifies an immutable endpoint tuple. episode_id identifies an\n-- independently correctable occurrence of that relationship. It must be stable\n-- across corrections and must not be derived from a correctable validity bound.\n-- None/NULL lower and upper bounds mean -infinity and +infinity respectively.\n-- Latest visible version is selected per (link_hk, episode_id), BEFORE testing\n-- retraction and valid_from <= event_ts < valid_to.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_person_platform_account_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+          "-- A project association has a specifically declared meaning: the educational\n-- project associated with this service object. It does not follow from a\n-- person's membership in projects, and need not equal a separately declared\n-- project on an event when that declaration has a different meaning.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_repository_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_stream_topic_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_project_task_card_episode\n(\n    link_hk UInt64,\n    episode_id String,\n    valid_from Nullable(DateTime64(3, 'UTC')),\n    valid_to Nullable(DateTime64(3, 'UTC')),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, episode_id, load_dt);",
+          "-- A direct activity relation records an assertion. It is not silently replaced\n-- with the context obtained at an arbitrary later cutoff. Several assertions\n-- may support the same endpoint tuple and have distinct assertion_id values.\n-- claim_kind is source | derived | legacy; relation_meaning for actor is actor.\n-- A derived assertion uses account_history_v1 and an explicit knowledge_cutoff.\n-- Source and legacy assertions have NULL knowledge_cutoff and rule_version.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_actor_assertion\n(\n    link_hk UInt64,\n    assertion_id String,\n    claim_kind LowCardinality(String),\n    relation_meaning LowCardinality(String),\n    knowledge_cutoff Nullable(DateTime64(3, 'UTC')),\n    rule_version Nullable(String),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, assertion_id, load_dt);",
+          "-- Project meanings are declared_project | object_project. They are separate\n-- output channels. Only object_project has the implemented derivation rule\n-- object_history_v1. No project-membership shortcut or implicit priority is used.\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datavault_bbc18a95bc8f4ac8aeae45ad7fc60b09.s_activity_project_assertion\n(\n    link_hk UInt64,\n    assertion_id String,\n    claim_kind LowCardinality(String),\n    relation_meaning LowCardinality(String),\n    knowledge_cutoff Nullable(DateTime64(3, 'UTC')),\n    rule_version Nullable(String),\n    load_dt DateTime64(3, 'UTC'),\n    is_retracted Bool,\n    record_source LowCardinality(String),\n    source_ref String,\n    hashdiff String\n)\nENGINE = MergeTree\nORDER BY (link_hk, assertion_id, load_dt);"
+        ]
+      },
+      "counts": {
+        "tables": 40,
+        "engines": {
+          "MergeTree": 25,
+          "ReplacingMergeTree": 15
+        },
+        "hubs": 8,
+        "links": 11,
+        "satellites": 21
+      },
+      "expected_tables": 40,
+      "base_definitions_unchanged_by_extension": true,
+      "storage_probes": [
+        {
+          "id": "P1",
+          "property": "MergeTree does not enforce business-key uniqueness",
+          "expected": [
+            {
+              "rows": 2,
+              "distinct_keys": 1
+            }
+          ],
+          "observed": [
+            {
+              "rows": 2,
+              "distinct_keys": 1
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "P2",
+          "property": "different load_dt sorting keys survive a FINAL merge",
+          "expected": [
+            {
+              "platform_name": "first"
+            },
+            {
+              "platform_name": "revised"
+            }
+          ],
+          "before": [
+            {
+              "platform_name": "first"
+            },
+            {
+              "platform_name": "revised"
+            }
+          ],
+          "after": [
+            {
+              "platform_name": "first"
+            },
+            {
+              "platform_name": "revised"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "P3",
+          "property": "latest DateTime64 episode retains NULL bounds and provenance",
+          "expected": [
+            {
+              "episode_id": "episode-1",
+              "open_lower": 1,
+              "open_upper": 1,
+              "source_ref": "revised-observation"
+            }
+          ],
+          "observed": [
+            {
+              "episode_id": "episode-1",
+              "open_lower": 1,
+              "open_upper": 1,
+              "source_ref": "revised-observation"
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "P4",
+          "property": "nullable source basis and explicit derived basis round-trip",
+          "expected": [
+            {
+              "assertion_id": "derived-assertion",
+              "claim_kind": "derived",
+              "absent_cutoff": 0,
+              "rule_version": "account_history_v1",
+              "source_ref": "derived-evidence"
+            },
+            {
+              "assertion_id": "source-assertion",
+              "claim_kind": "source",
+              "absent_cutoff": 1,
+              "rule_version": null,
+              "source_ref": "source-evidence"
+            }
+          ],
+          "observed": [
+            {
+              "assertion_id": "derived-assertion",
+              "claim_kind": "derived",
+              "absent_cutoff": 0,
+              "rule_version": "account_history_v1",
+              "source_ref": "derived-evidence"
+            },
+            {
+              "assertion_id": "source-assertion",
+              "claim_kind": "source",
+              "absent_cutoff": 1,
+              "rule_version": null,
+              "source_ref": "source-evidence"
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "normalized_model",
+      "original_namespace": "normalized_model",
+      "sources": [
+        {
+          "path": "normalized_model/ddl.sql",
+          "sha256": "28ad63ac4d2377a3e3aa3e2ef9a14734b9307f562ff1247f7de3ae9e405b573f",
+          "statements": [
+            {
+              "index": 1,
+              "original_sql": "-- Нормализованная схема для парного сравнения запросов.\n-- ClickHouse DDL.\n\nCREATE DATABASE IF NOT EXISTS normalized_model;",
+              "executed_sql": "-- Нормализованная схема для парного сравнения запросов.\n-- ClickHouse DDL.\n\nCREATE DATABASE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72;",
+              "status": "executed"
+            },
+            {
+              "index": 2,
+              "original_sql": "-- ============================================================\n-- Общие таблицы\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS normalized_model.persons\n(\n    person_id UInt64,\n    person_external_id String,\n    full_name_hash String,\n    email_hash String,\n    edu_group LowCardinality(String),\n    is_student Bool,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY person_id;",
+              "executed_sql": "-- ============================================================\n-- Общие таблицы\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.persons\n(\n    person_id UInt64,\n    person_external_id String,\n    full_name_hash String,\n    email_hash String,\n    edu_group LowCardinality(String),\n    is_student Bool,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY person_id;",
+              "status": "executed"
+            },
+            {
+              "index": 3,
+              "original_sql": "CREATE TABLE IF NOT EXISTS normalized_model.projects\n(\n    project_id UInt64,\n    cabinet_project_id Nullable(UInt64),\n    project_name String,\n    study_year LowCardinality(String),\n    date_start Nullable(DateTime),\n    date_finish Nullable(DateTime),\n    project_type LowCardinality(String),\n    department LowCardinality(String),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY project_id;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.projects\n(\n    project_id UInt64,\n    cabinet_project_id Nullable(UInt64),\n    project_name String,\n    study_year LowCardinality(String),\n    date_start Nullable(DateTime),\n    date_finish Nullable(DateTime),\n    project_type LowCardinality(String),\n    department LowCardinality(String),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY project_id;",
+              "status": "executed"
+            },
+            {
+              "index": 4,
+              "original_sql": "CREATE TABLE IF NOT EXISTS normalized_model.platform_accounts\n(\n    account_id UInt64,\n    person_id Nullable(UInt64),\n    platform_code LowCardinality(String),\n    account_external_id String,\n    username_hash String,\n    display_name_hash String,\n    profile_url String,\n    account_created_at Nullable(DateTime),\n    last_activity_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (platform_code, account_id);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.platform_accounts\n(\n    account_id UInt64,\n    person_id Nullable(UInt64),\n    platform_code LowCardinality(String),\n    account_external_id String,\n    username_hash String,\n    display_name_hash String,\n    profile_url String,\n    account_created_at Nullable(DateTime),\n    last_activity_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (platform_code, account_id);",
+              "status": "executed"
+            },
+            {
+              "index": 5,
+              "original_sql": "CREATE TABLE IF NOT EXISTS normalized_model.project_memberships\n(\n    project_membership_id UInt64,\n    project_id UInt64,\n    person_id UInt64,\n    vacancy String,\n    vacancy_id Nullable(UInt64),\n    project_role LowCardinality(String),\n    project_status LowCardinality(String),\n    skills Array(String),\n    changed_at Nullable(DateTime),\n    work_started_at Nullable(DateTime),\n    work_ended_at Nullable(DateTime),\n    leader_confirm Nullable(Bool),\n    student_confirm Nullable(Bool),\n    leader_comment String,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (person_id, project_id, project_role, changed_at, project_membership_id)\nSETTINGS allow_nullable_key = 1;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.project_memberships\n(\n    project_membership_id UInt64,\n    project_id UInt64,\n    person_id UInt64,\n    vacancy String,\n    vacancy_id Nullable(UInt64),\n    project_role LowCardinality(String),\n    project_status LowCardinality(String),\n    skills Array(String),\n    changed_at Nullable(DateTime),\n    work_started_at Nullable(DateTime),\n    work_ended_at Nullable(DateTime),\n    leader_confirm Nullable(Bool),\n    student_confirm Nullable(Bool),\n    leader_comment String,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (person_id, project_id, project_role, changed_at, project_membership_id)\nSETTINGS allow_nullable_key = 1;",
+              "status": "executed"
+            },
+            {
+              "index": 6,
+              "original_sql": "-- ============================================================\n-- GitLab\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS normalized_model.gitlab_repositories\n(\n    repository_id UInt64,\n    project_id UInt64,\n    repository_name String,\n    repository_url String,\n    languages Array(String),\n    repository_created_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (project_id, repository_id);",
+              "executed_sql": "-- ============================================================\n-- GitLab\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.gitlab_repositories\n(\n    repository_id UInt64,\n    project_id UInt64,\n    repository_name String,\n    repository_url String,\n    languages Array(String),\n    repository_created_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (project_id, repository_id);",
+              "status": "executed"
+            },
+            {
+              "index": 7,
+              "original_sql": "CREATE TABLE IF NOT EXISTS normalized_model.gitlab_commits\n(\n    commit_id UInt64,\n    repository_id UInt64,\n    project_id UInt64,\n    person_id Nullable(UInt64),\n    account_id Nullable(UInt64),\n    commit_sha String,\n    author_name_hash String,\n    author_email_hash String,\n    commit_message String,\n    additions UInt32,\n    deletions UInt32,\n    total_changes UInt32,\n    committed_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(committed_at)\nORDER BY (project_id, repository_id, committed_at, commit_id);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.gitlab_commits\n(\n    commit_id UInt64,\n    repository_id UInt64,\n    project_id UInt64,\n    person_id Nullable(UInt64),\n    account_id Nullable(UInt64),\n    commit_sha String,\n    author_name_hash String,\n    author_email_hash String,\n    commit_message String,\n    additions UInt32,\n    deletions UInt32,\n    total_changes UInt32,\n    committed_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(committed_at)\nORDER BY (project_id, repository_id, committed_at, commit_id);",
+              "status": "executed"
+            },
+            {
+              "index": 8,
+              "original_sql": "-- ============================================================\n-- Zulip\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS normalized_model.zulip_stream_topics\n(\n    stream_topic_id UInt64,\n    project_id Nullable(UInt64),\n    stream_name String,\n    topic_name String,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (stream_name, topic_name, stream_topic_id);",
+              "executed_sql": "-- ============================================================\n-- Zulip\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.zulip_stream_topics\n(\n    stream_topic_id UInt64,\n    project_id Nullable(UInt64),\n    stream_name String,\n    topic_name String,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (stream_name, topic_name, stream_topic_id);",
+              "status": "executed"
+            },
+            {
+              "index": 9,
+              "original_sql": "CREATE TABLE IF NOT EXISTS normalized_model.zulip_messages\n(\n    message_id UInt64,\n    stream_topic_id UInt64,\n    person_id Nullable(UInt64),\n    account_id Nullable(UInt64),\n    event_name LowCardinality(String),\n    message_content String,\n    message_ts DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(message_ts)\nORDER BY (message_ts, stream_topic_id, person_id, message_id)\nSETTINGS allow_nullable_key = 1;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.zulip_messages\n(\n    message_id UInt64,\n    stream_topic_id UInt64,\n    person_id Nullable(UInt64),\n    account_id Nullable(UInt64),\n    event_name LowCardinality(String),\n    message_content String,\n    message_ts DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(message_ts)\nORDER BY (message_ts, stream_topic_id, person_id, message_id)\nSETTINGS allow_nullable_key = 1;",
+              "status": "executed"
+            },
+            {
+              "index": 10,
+              "original_sql": "-- ============================================================\n-- Wekan\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS normalized_model.wekan_cards\n(\n    task_card_id UInt64,\n    project_id UInt64,\n    card_external_id String,\n    board_title String,\n    card_title String,\n    card_description String,\n    card_created_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (project_id, task_card_id);",
+              "executed_sql": "-- ============================================================\n-- Wekan\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.wekan_cards\n(\n    task_card_id UInt64,\n    project_id UInt64,\n    card_external_id String,\n    board_title String,\n    card_title String,\n    card_description String,\n    card_created_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (project_id, task_card_id);",
+              "status": "executed"
+            },
+            {
+              "index": 11,
+              "original_sql": "CREATE TABLE IF NOT EXISTS normalized_model.wekan_card_events\n(\n    card_event_id UInt64,\n    task_card_id UInt64,\n    project_id UInt64,\n    creator_person_id Nullable(UInt64),\n    creator_account_id Nullable(UInt64),\n    assignee_person_id Nullable(UInt64),\n    assignee_account_id Nullable(UInt64),\n    event_name LowCardinality(String),\n    card_status LowCardinality(String),\n    hours UInt16,\n    is_completed Bool,\n    card_updated_at Nullable(DateTime),\n    card_completed_at Nullable(DateTime),\n    event_ts DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(event_ts)\nORDER BY (project_id, task_card_id, event_ts, card_event_id);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.wekan_card_events\n(\n    card_event_id UInt64,\n    task_card_id UInt64,\n    project_id UInt64,\n    creator_person_id Nullable(UInt64),\n    creator_account_id Nullable(UInt64),\n    assignee_person_id Nullable(UInt64),\n    assignee_account_id Nullable(UInt64),\n    event_name LowCardinality(String),\n    card_status LowCardinality(String),\n    hours UInt16,\n    is_completed Bool,\n    card_updated_at Nullable(DateTime),\n    card_completed_at Nullable(DateTime),\n    event_ts DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(event_ts)\nORDER BY (project_id, task_card_id, event_ts, card_event_id);",
+              "status": "executed"
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "execution_namespace": "dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72",
+      "environment": {
+        "mode": "chdb-embedded",
+        "engine_version": "26.11.1.1",
+        "python_version": "3.12.14",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "architecture": "x86_64",
+        "settings": {
+          "join_use_nulls": "1",
+          "max_threads": "2",
+          "output_format_json_quote_64bit_integers": "0"
+        },
+        "package_versions": {
+          "chdb": "4.4.0",
+          "chdb-core": "26.11.1",
+          "pyarrow": "26.0.1",
+          "pandas": "2.2.3",
+          "numpy": "2.3.5"
+        },
+        "database": "dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72",
+        "tables": [
+          {
+            "name": "gitlab_commits",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.gitlab_commits (`commit_id` UInt64, `repository_id` UInt64, `project_id` UInt64, `person_id` Nullable(UInt64), `account_id` Nullable(UInt64), `commit_sha` String, `author_name_hash` String, `author_email_hash` String, `commit_message` String, `additions` UInt32, `deletions` UInt32, `total_changes` UInt32, `committed_at` DateTime, `created_at` DateTime DEFAULT now()) ENGINE = MergeTree PARTITION BY toYYYYMM(committed_at) ORDER BY (project_id, repository_id, committed_at, commit_id) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "gitlab_repositories",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.gitlab_repositories (`repository_id` UInt64, `project_id` UInt64, `repository_name` String, `repository_url` String, `languages` Array(String), `repository_created_at` Nullable(DateTime), `created_at` DateTime DEFAULT now(), `updated_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (project_id, repository_id) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "persons",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.persons (`person_id` UInt64, `person_external_id` String, `full_name_hash` String, `email_hash` String, `edu_group` LowCardinality(String), `is_student` Bool, `created_at` DateTime DEFAULT now(), `updated_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(updated_at) ORDER BY person_id SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "platform_accounts",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.platform_accounts (`account_id` UInt64, `person_id` Nullable(UInt64), `platform_code` LowCardinality(String), `account_external_id` String, `username_hash` String, `display_name_hash` String, `profile_url` String, `account_created_at` Nullable(DateTime), `last_activity_at` Nullable(DateTime), `created_at` DateTime DEFAULT now(), `updated_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (platform_code, account_id) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "project_memberships",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.project_memberships (`project_membership_id` UInt64, `project_id` UInt64, `person_id` UInt64, `vacancy` String, `vacancy_id` Nullable(UInt64), `project_role` LowCardinality(String), `project_status` LowCardinality(String), `skills` Array(String), `changed_at` Nullable(DateTime), `work_started_at` Nullable(DateTime), `work_ended_at` Nullable(DateTime), `leader_confirm` Nullable(Bool), `student_confirm` Nullable(Bool), `leader_comment` String, `created_at` DateTime DEFAULT now(), `updated_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (person_id, project_id, project_role, changed_at, project_membership_id) SETTINGS allow_nullable_key = 1, index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "projects",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.projects (`project_id` UInt64, `cabinet_project_id` Nullable(UInt64), `project_name` String, `study_year` LowCardinality(String), `date_start` Nullable(DateTime), `date_finish` Nullable(DateTime), `project_type` LowCardinality(String), `department` LowCardinality(String), `created_at` DateTime DEFAULT now(), `updated_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(updated_at) ORDER BY project_id SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "wekan_card_events",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.wekan_card_events (`card_event_id` UInt64, `task_card_id` UInt64, `project_id` UInt64, `creator_person_id` Nullable(UInt64), `creator_account_id` Nullable(UInt64), `assignee_person_id` Nullable(UInt64), `assignee_account_id` Nullable(UInt64), `event_name` LowCardinality(String), `card_status` LowCardinality(String), `hours` UInt16, `is_completed` Bool, `card_updated_at` Nullable(DateTime), `card_completed_at` Nullable(DateTime), `event_ts` DateTime, `created_at` DateTime DEFAULT now()) ENGINE = MergeTree PARTITION BY toYYYYMM(event_ts) ORDER BY (project_id, task_card_id, event_ts, card_event_id) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "wekan_cards",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.wekan_cards (`task_card_id` UInt64, `project_id` UInt64, `card_external_id` String, `board_title` String, `card_title` String, `card_description` String, `card_created_at` Nullable(DateTime), `created_at` DateTime DEFAULT now(), `updated_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (project_id, task_card_id) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "zulip_messages",
+            "engine": "MergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.zulip_messages (`message_id` UInt64, `stream_topic_id` UInt64, `person_id` Nullable(UInt64), `account_id` Nullable(UInt64), `event_name` LowCardinality(String), `message_content` String, `message_ts` DateTime, `created_at` DateTime DEFAULT now()) ENGINE = MergeTree PARTITION BY toYYYYMM(message_ts) ORDER BY (message_ts, stream_topic_id, person_id, message_id) SETTINGS allow_nullable_key = 1, index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "zulip_stream_topics",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.zulip_stream_topics (`stream_topic_id` UInt64, `project_id` Nullable(UInt64), `stream_name` String, `topic_name` String, `created_at` DateTime DEFAULT now(), `updated_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(updated_at) ORDER BY (stream_name, topic_name, stream_topic_id) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          }
+        ],
+        "executed_ddl": [
+          "-- Нормализованная схема для парного сравнения запросов.\n-- ClickHouse DDL.\n\nCREATE DATABASE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72;",
+          "-- ============================================================\n-- Общие таблицы\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.persons\n(\n    person_id UInt64,\n    person_external_id String,\n    full_name_hash String,\n    email_hash String,\n    edu_group LowCardinality(String),\n    is_student Bool,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY person_id;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.projects\n(\n    project_id UInt64,\n    cabinet_project_id Nullable(UInt64),\n    project_name String,\n    study_year LowCardinality(String),\n    date_start Nullable(DateTime),\n    date_finish Nullable(DateTime),\n    project_type LowCardinality(String),\n    department LowCardinality(String),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY project_id;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.platform_accounts\n(\n    account_id UInt64,\n    person_id Nullable(UInt64),\n    platform_code LowCardinality(String),\n    account_external_id String,\n    username_hash String,\n    display_name_hash String,\n    profile_url String,\n    account_created_at Nullable(DateTime),\n    last_activity_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (platform_code, account_id);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.project_memberships\n(\n    project_membership_id UInt64,\n    project_id UInt64,\n    person_id UInt64,\n    vacancy String,\n    vacancy_id Nullable(UInt64),\n    project_role LowCardinality(String),\n    project_status LowCardinality(String),\n    skills Array(String),\n    changed_at Nullable(DateTime),\n    work_started_at Nullable(DateTime),\n    work_ended_at Nullable(DateTime),\n    leader_confirm Nullable(Bool),\n    student_confirm Nullable(Bool),\n    leader_comment String,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (person_id, project_id, project_role, changed_at, project_membership_id)\nSETTINGS allow_nullable_key = 1;",
+          "-- ============================================================\n-- GitLab\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.gitlab_repositories\n(\n    repository_id UInt64,\n    project_id UInt64,\n    repository_name String,\n    repository_url String,\n    languages Array(String),\n    repository_created_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (project_id, repository_id);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.gitlab_commits\n(\n    commit_id UInt64,\n    repository_id UInt64,\n    project_id UInt64,\n    person_id Nullable(UInt64),\n    account_id Nullable(UInt64),\n    commit_sha String,\n    author_name_hash String,\n    author_email_hash String,\n    commit_message String,\n    additions UInt32,\n    deletions UInt32,\n    total_changes UInt32,\n    committed_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(committed_at)\nORDER BY (project_id, repository_id, committed_at, commit_id);",
+          "-- ============================================================\n-- Zulip\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.zulip_stream_topics\n(\n    stream_topic_id UInt64,\n    project_id Nullable(UInt64),\n    stream_name String,\n    topic_name String,\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (stream_name, topic_name, stream_topic_id);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.zulip_messages\n(\n    message_id UInt64,\n    stream_topic_id UInt64,\n    person_id Nullable(UInt64),\n    account_id Nullable(UInt64),\n    event_name LowCardinality(String),\n    message_content String,\n    message_ts DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(message_ts)\nORDER BY (message_ts, stream_topic_id, person_id, message_id)\nSETTINGS allow_nullable_key = 1;",
+          "-- ============================================================\n-- Wekan\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.wekan_cards\n(\n    task_card_id UInt64,\n    project_id UInt64,\n    card_external_id String,\n    board_title String,\n    card_title String,\n    card_description String,\n    card_created_at Nullable(DateTime),\n    created_at DateTime DEFAULT now(),\n    updated_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(updated_at)\nORDER BY (project_id, task_card_id);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_normalized_model_f850369e347b4e8ca4ae947441a43a72.wekan_card_events\n(\n    card_event_id UInt64,\n    task_card_id UInt64,\n    project_id UInt64,\n    creator_person_id Nullable(UInt64),\n    creator_account_id Nullable(UInt64),\n    assignee_person_id Nullable(UInt64),\n    assignee_account_id Nullable(UInt64),\n    event_name LowCardinality(String),\n    card_status LowCardinality(String),\n    hours UInt16,\n    is_completed Bool,\n    card_updated_at Nullable(DateTime),\n    card_completed_at Nullable(DateTime),\n    event_ts DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = MergeTree\nPARTITION BY toYYYYMM(event_ts)\nORDER BY (project_id, task_card_id, event_ts, card_event_id);"
+        ]
+      },
+      "counts": {
+        "tables": 10,
+        "engines": {
+          "MergeTree": 3,
+          "ReplacingMergeTree": 7
+        },
+        "hubs": 0,
+        "links": 0,
+        "satellites": 0
+      },
+      "expected_tables": 10
+    },
+    {
+      "name": "datamart",
+      "original_namespace": "datamart",
+      "sources": [
+        {
+          "path": "datamart/ddl.sql",
+          "sha256": "a34e2ce03b12c5dabdb1ae0f4ae498457fc8aeae61ca76fe0c43526ae175bcd6",
+          "statements": [
+            {
+              "index": 1,
+              "original_sql": "-- Аналитические витрины для GitLab, Zulip и Wekan.\n-- ClickHouse DDL.\n\nCREATE DATABASE IF NOT EXISTS datamart;",
+              "executed_sql": "-- Аналитические витрины для GitLab, Zulip и Wekan.\n-- ClickHouse DDL.\n\nCREATE DATABASE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3;",
+              "status": "executed"
+            },
+            {
+              "index": 2,
+              "original_sql": "-- ============================================================\n-- GitLab\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS datamart.gitlab_daily_summary\n(\n    date Date,\n    person_hk UInt64,\n    project_hk UInt64,\n    repository_hk UInt64,\n    commits_count UInt64,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, person_hk, project_hk, repository_hk);",
+              "executed_sql": "-- ============================================================\n-- GitLab\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_daily_summary\n(\n    date Date,\n    person_hk UInt64,\n    project_hk UInt64,\n    repository_hk UInt64,\n    commits_count UInt64,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, person_hk, project_hk, repository_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 3,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datamart.gitlab_user_summary\n(\n    person_hk UInt64,\n    commits_count UInt64,\n    repositories_count UInt32,\n    projects_count UInt32,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    active_days UInt32,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY person_hk;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_user_summary\n(\n    person_hk UInt64,\n    commits_count UInt64,\n    repositories_count UInt32,\n    projects_count UInt32,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    active_days UInt32,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY person_hk;",
+              "status": "executed"
+            },
+            {
+              "index": 4,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datamart.gitlab_repository_summary\n(\n    repository_hk UInt64,\n    project_hk UInt64,\n    repository_name String,\n    commits_count UInt64,\n    unique_authors UInt64,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (project_hk, repository_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_repository_summary\n(\n    repository_hk UInt64,\n    project_hk UInt64,\n    repository_name String,\n    commits_count UInt64,\n    unique_authors UInt64,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (project_hk, repository_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 5,
+              "original_sql": "-- ============================================================\n-- Zulip\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS datamart.zulip_daily_summary\n(\n    date Date,\n    person_hk UInt64,\n    stream_topic_hk UInt64,\n    message_created_count UInt64,\n    reaction_added_count UInt64,\n    user_mentioned_count UInt64,\n    message_updated_count UInt64,\n    reaction_removed_count UInt64,\n    total_activity UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, person_hk, stream_topic_hk);",
+              "executed_sql": "-- ============================================================\n-- Zulip\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_daily_summary\n(\n    date Date,\n    person_hk UInt64,\n    stream_topic_hk UInt64,\n    message_created_count UInt64,\n    reaction_added_count UInt64,\n    user_mentioned_count UInt64,\n    message_updated_count UInt64,\n    reaction_removed_count UInt64,\n    total_activity UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, person_hk, stream_topic_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 6,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datamart.zulip_user_summary\n(\n    person_hk UInt64,\n    total_activity UInt64,\n    messages_created UInt64,\n    reactions_added UInt64,\n    mentions UInt64,\n    messages_updated UInt64,\n    reactions_removed UInt64,\n    first_activity_time DateTime,\n    last_activity_time DateTime,\n    max_activity_in_single_day UInt64,\n    avg_activity_per_day Float64,\n    person_streams Array(String),\n    favorite_stream String,\n    person_topics Array(String),\n    favorite_topic String,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY person_hk;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_user_summary\n(\n    person_hk UInt64,\n    total_activity UInt64,\n    messages_created UInt64,\n    reactions_added UInt64,\n    mentions UInt64,\n    messages_updated UInt64,\n    reactions_removed UInt64,\n    first_activity_time DateTime,\n    last_activity_time DateTime,\n    max_activity_in_single_day UInt64,\n    avg_activity_per_day Float64,\n    person_streams Array(String),\n    favorite_stream String,\n    person_topics Array(String),\n    favorite_topic String,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY person_hk;",
+              "status": "executed"
+            },
+            {
+              "index": 7,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datamart.zulip_stream_topic_summary\n(\n    stream_topic_hk UInt64,\n    stream_name String,\n    topic_name String,\n    first_person_hk UInt64,\n    first_message_time DateTime,\n    last_person_hk UInt64,\n    last_message_time DateTime,\n    message_count UInt64,\n    unique_person_count UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (stream_name, topic_name, stream_topic_hk);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_stream_topic_summary\n(\n    stream_topic_hk UInt64,\n    stream_name String,\n    topic_name String,\n    first_person_hk UInt64,\n    first_message_time DateTime,\n    last_person_hk UInt64,\n    last_message_time DateTime,\n    message_count UInt64,\n    unique_person_count UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (stream_name, topic_name, stream_topic_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 8,
+              "original_sql": "-- ============================================================\n-- Wekan\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS datamart.wekan_daily_summary\n(\n    date Date,\n    assignee_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    created_count UInt64,\n    completed_count UInt64,\n    status_change_count UInt64,\n    hours_credited UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, assignee_hk, project_hk, task_card_hk);",
+              "executed_sql": "-- ============================================================\n-- Wekan\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_daily_summary\n(\n    date Date,\n    assignee_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    created_count UInt64,\n    completed_count UInt64,\n    status_change_count UInt64,\n    hours_credited UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, assignee_hk, project_hk, task_card_hk);",
+              "status": "executed"
+            },
+            {
+              "index": 9,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datamart.wekan_user_summary\n(\n    assignee_hk UInt64,\n    projects_list Array(UInt64),\n    unique_projects_count UInt32,\n    total_hours UInt64,\n    average_hours Float64,\n    median_hours Float64,\n    max_hours UInt16,\n    min_hours UInt16,\n    cards_assigned UInt64,\n    cards_created UInt64,\n    cards_completed UInt64,\n    hours_last_month UInt64,\n    hours_last_year UInt64,\n    first_activity DateTime,\n    last_activity DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY assignee_hk;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_user_summary\n(\n    assignee_hk UInt64,\n    projects_list Array(UInt64),\n    unique_projects_count UInt32,\n    total_hours UInt64,\n    average_hours Float64,\n    median_hours Float64,\n    max_hours UInt16,\n    min_hours UInt16,\n    cards_assigned UInt64,\n    cards_created UInt64,\n    cards_completed UInt64,\n    hours_last_month UInt64,\n    hours_last_year UInt64,\n    first_activity DateTime,\n    last_activity DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY assignee_hk;",
+              "status": "executed"
+            },
+            {
+              "index": 10,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datamart.wekan_project_summary\n(\n    project_hk UInt64,\n    unique_cards UInt64,\n    completed_cards UInt64,\n    total_hours UInt64,\n    avg_completion_days Float64,\n    cards_without_description UInt64,\n    max_hours_per_card UInt16,\n    min_hours_per_card UInt16,\n    average_hours_per_card Float64,\n    unique_users UInt64,\n    users_list Array(UInt64),\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY project_hk;",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_project_summary\n(\n    project_hk UInt64,\n    unique_cards UInt64,\n    completed_cards UInt64,\n    total_hours UInt64,\n    avg_completion_days Float64,\n    cards_without_description UInt64,\n    max_hours_per_card UInt16,\n    min_hours_per_card UInt16,\n    average_hours_per_card Float64,\n    unique_users UInt64,\n    users_list Array(UInt64),\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY project_hk;",
+              "status": "executed"
+            },
+            {
+              "index": 11,
+              "original_sql": "CREATE TABLE IF NOT EXISTS datamart.wekan_card_status_summary\n(\n    assignee_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    card_status LowCardinality(String),\n    last_status_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (project_hk, assignee_hk, task_card_hk, card_status);",
+              "executed_sql": "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_card_status_summary\n(\n    assignee_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    card_status LowCardinality(String),\n    last_status_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (project_hk, assignee_hk, task_card_hk, card_status);",
+              "status": "executed"
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "execution_namespace": "dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3",
+      "environment": {
+        "mode": "chdb-embedded",
+        "engine_version": "26.11.1.1",
+        "python_version": "3.12.14",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "architecture": "x86_64",
+        "settings": {
+          "join_use_nulls": "1",
+          "max_threads": "2",
+          "output_format_json_quote_64bit_integers": "0"
+        },
+        "package_versions": {
+          "chdb": "4.4.0",
+          "chdb-core": "26.11.1",
+          "pyarrow": "26.0.1",
+          "pandas": "2.2.3",
+          "numpy": "2.3.5"
+        },
+        "database": "dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3",
+        "tables": [
+          {
+            "name": "gitlab_daily_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_daily_summary (`date` Date, `person_hk` UInt64, `project_hk` UInt64, `repository_hk` UInt64, `commits_count` UInt64, `additions` UInt64, `deletions` UInt64, `total_changes` UInt64, `first_commit_at` DateTime, `last_commit_at` DateTime, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) PARTITION BY toYYYYMM(date) ORDER BY (date, person_hk, project_hk, repository_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "gitlab_repository_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_repository_summary (`repository_hk` UInt64, `project_hk` UInt64, `repository_name` String, `commits_count` UInt64, `unique_authors` UInt64, `additions` UInt64, `deletions` UInt64, `total_changes` UInt64, `first_commit_at` DateTime, `last_commit_at` DateTime, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) ORDER BY (project_hk, repository_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "gitlab_user_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_user_summary (`person_hk` UInt64, `commits_count` UInt64, `repositories_count` UInt32, `projects_count` UInt32, `additions` UInt64, `deletions` UInt64, `total_changes` UInt64, `first_commit_at` DateTime, `last_commit_at` DateTime, `active_days` UInt32, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) ORDER BY person_hk SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "wekan_card_status_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_card_status_summary (`assignee_hk` UInt64, `project_hk` UInt64, `task_card_hk` UInt64, `card_status` LowCardinality(String), `last_status_at` DateTime, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) ORDER BY (project_hk, assignee_hk, task_card_hk, card_status) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "wekan_daily_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_daily_summary (`date` Date, `assignee_hk` UInt64, `project_hk` UInt64, `task_card_hk` UInt64, `created_count` UInt64, `completed_count` UInt64, `status_change_count` UInt64, `hours_credited` UInt64, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) PARTITION BY toYYYYMM(date) ORDER BY (date, assignee_hk, project_hk, task_card_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "wekan_project_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_project_summary (`project_hk` UInt64, `unique_cards` UInt64, `completed_cards` UInt64, `total_hours` UInt64, `avg_completion_days` Float64, `cards_without_description` UInt64, `max_hours_per_card` UInt16, `min_hours_per_card` UInt16, `average_hours_per_card` Float64, `unique_users` UInt64, `users_list` Array(UInt64), `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) ORDER BY project_hk SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "wekan_user_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_user_summary (`assignee_hk` UInt64, `projects_list` Array(UInt64), `unique_projects_count` UInt32, `total_hours` UInt64, `average_hours` Float64, `median_hours` Float64, `max_hours` UInt16, `min_hours` UInt16, `cards_assigned` UInt64, `cards_created` UInt64, `cards_completed` UInt64, `hours_last_month` UInt64, `hours_last_year` UInt64, `first_activity` DateTime, `last_activity` DateTime, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) ORDER BY assignee_hk SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "zulip_daily_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_daily_summary (`date` Date, `person_hk` UInt64, `stream_topic_hk` UInt64, `message_created_count` UInt64, `reaction_added_count` UInt64, `user_mentioned_count` UInt64, `message_updated_count` UInt64, `reaction_removed_count` UInt64, `total_activity` UInt64, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) PARTITION BY toYYYYMM(date) ORDER BY (date, person_hk, stream_topic_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "zulip_stream_topic_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_stream_topic_summary (`stream_topic_hk` UInt64, `stream_name` String, `topic_name` String, `first_person_hk` UInt64, `first_message_time` DateTime, `last_person_hk` UInt64, `last_message_time` DateTime, `message_count` UInt64, `unique_person_count` UInt64, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) ORDER BY (stream_name, topic_name, stream_topic_hk) SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          },
+          {
+            "name": "zulip_user_summary",
+            "engine": "ReplacingMergeTree",
+            "create_table_query": "CREATE TABLE dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_user_summary (`person_hk` UInt64, `total_activity` UInt64, `messages_created` UInt64, `reactions_added` UInt64, `mentions` UInt64, `messages_updated` UInt64, `reactions_removed` UInt64, `first_activity_time` DateTime, `last_activity_time` DateTime, `max_activity_in_single_day` UInt64, `avg_activity_per_day` Float64, `person_streams` Array(String), `favorite_stream` String, `person_topics` Array(String), `favorite_topic` String, `created_at` DateTime DEFAULT now()) ENGINE = ReplacingMergeTree(created_at) ORDER BY person_hk SETTINGS index_granularity = 8192, auto_statistics_types = '', default_compression_codec = 'LZ4'"
+          }
+        ],
+        "executed_ddl": [
+          "-- Аналитические витрины для GitLab, Zulip и Wekan.\n-- ClickHouse DDL.\n\nCREATE DATABASE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3;",
+          "-- ============================================================\n-- GitLab\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_daily_summary\n(\n    date Date,\n    person_hk UInt64,\n    project_hk UInt64,\n    repository_hk UInt64,\n    commits_count UInt64,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, person_hk, project_hk, repository_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_user_summary\n(\n    person_hk UInt64,\n    commits_count UInt64,\n    repositories_count UInt32,\n    projects_count UInt32,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    active_days UInt32,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY person_hk;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.gitlab_repository_summary\n(\n    repository_hk UInt64,\n    project_hk UInt64,\n    repository_name String,\n    commits_count UInt64,\n    unique_authors UInt64,\n    additions UInt64,\n    deletions UInt64,\n    total_changes UInt64,\n    first_commit_at DateTime,\n    last_commit_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (project_hk, repository_hk);",
+          "-- ============================================================\n-- Zulip\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_daily_summary\n(\n    date Date,\n    person_hk UInt64,\n    stream_topic_hk UInt64,\n    message_created_count UInt64,\n    reaction_added_count UInt64,\n    user_mentioned_count UInt64,\n    message_updated_count UInt64,\n    reaction_removed_count UInt64,\n    total_activity UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, person_hk, stream_topic_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_user_summary\n(\n    person_hk UInt64,\n    total_activity UInt64,\n    messages_created UInt64,\n    reactions_added UInt64,\n    mentions UInt64,\n    messages_updated UInt64,\n    reactions_removed UInt64,\n    first_activity_time DateTime,\n    last_activity_time DateTime,\n    max_activity_in_single_day UInt64,\n    avg_activity_per_day Float64,\n    person_streams Array(String),\n    favorite_stream String,\n    person_topics Array(String),\n    favorite_topic String,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY person_hk;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.zulip_stream_topic_summary\n(\n    stream_topic_hk UInt64,\n    stream_name String,\n    topic_name String,\n    first_person_hk UInt64,\n    first_message_time DateTime,\n    last_person_hk UInt64,\n    last_message_time DateTime,\n    message_count UInt64,\n    unique_person_count UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (stream_name, topic_name, stream_topic_hk);",
+          "-- ============================================================\n-- Wekan\n-- ============================================================\n\nCREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_daily_summary\n(\n    date Date,\n    assignee_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    created_count UInt64,\n    completed_count UInt64,\n    status_change_count UInt64,\n    hours_credited UInt64,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nPARTITION BY toYYYYMM(date)\nORDER BY (date, assignee_hk, project_hk, task_card_hk);",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_user_summary\n(\n    assignee_hk UInt64,\n    projects_list Array(UInt64),\n    unique_projects_count UInt32,\n    total_hours UInt64,\n    average_hours Float64,\n    median_hours Float64,\n    max_hours UInt16,\n    min_hours UInt16,\n    cards_assigned UInt64,\n    cards_created UInt64,\n    cards_completed UInt64,\n    hours_last_month UInt64,\n    hours_last_year UInt64,\n    first_activity DateTime,\n    last_activity DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY assignee_hk;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_project_summary\n(\n    project_hk UInt64,\n    unique_cards UInt64,\n    completed_cards UInt64,\n    total_hours UInt64,\n    avg_completion_days Float64,\n    cards_without_description UInt64,\n    max_hours_per_card UInt16,\n    min_hours_per_card UInt16,\n    average_hours_per_card Float64,\n    unique_users UInt64,\n    users_list Array(UInt64),\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY project_hk;",
+          "CREATE TABLE IF NOT EXISTS dvcheck_ddl_datamart_937e9ba4680f4539a50426ffb7ab75b3.wekan_card_status_summary\n(\n    assignee_hk UInt64,\n    project_hk UInt64,\n    task_card_hk UInt64,\n    card_status LowCardinality(String),\n    last_status_at DateTime,\n    created_at DateTime DEFAULT now()\n)\nENGINE = ReplacingMergeTree(created_at)\nORDER BY (project_hk, assignee_hk, task_card_hk, card_status);"
+        ]
+      },
+      "counts": {
+        "tables": 10,
+        "engines": {
+          "ReplacingMergeTree": 10
+        },
+        "hubs": 0,
+        "links": 0,
+        "satellites": 0
+      },
+      "expected_tables": 10
+    }
+  ],
+  "source_hashes": {
+    "model_validation/verify_ddl.py": "86a86efbef9f5a8545ecd546c1dd44681e00fb64d78aa78c4c9a04b53d409d24",
+    "model_validation/ch_runtime.py": "2917140d793912f21e27c4207d9f78943138e78fe887d39fb5b469ed0eaee4df",
+    "model_validation/requirements.txt": "33049100d7bd6d27f75239a2effd824faa4cc156a8cbddafb229a568ebe4a4a4"
+  },
+  "runtime": {
+    "mode": "chdb-embedded",
+    "engine_version": "26.11.1.1",
+    "python_version": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "settings": {
+      "join_use_nulls": "1",
+      "max_threads": "2",
+      "output_format_json_quote_64bit_integers": "0"
+    },
+    "package_versions": {
+      "chdb": "4.4.0",
+      "chdb-core": "26.11.1",
+      "pyarrow": "26.0.1",
+      "pandas": "2.2.3",
+      "numpy": "2.3.5"
+    }
+  },
+  "all_passed": true,
+  "summary": {
+    "application_tables_created": 60,
+    "ddl_statements_executed": 63,
+    "storage_probes_passed": 4
+  }
+}
