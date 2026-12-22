@@ -1,0 +1,4 @@
+configuration,stage,mean_seconds,repetitions
+data_vault,load_historical_layer,43,100
+data_vault,build_data_marts,78,100
+normalized,load_normalized_tables,61,100

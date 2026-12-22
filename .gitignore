@@ -14,3 +14,23 @@ __pycache__/
 *~
 .DS_Store
 Thumbs.db
+
+# Local connection settings and secrets
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.xml
+*.local.yaml
+*.local.yml
+*.local.toml
+*.pem
+*.key
+
+# Local educational data / diagnostic outputs (not the published results/)
+/data/
+/raw_data/
+/exports/
+/validation/results*/
+/validation/recheck/
+/validation/figure3_points.csv
